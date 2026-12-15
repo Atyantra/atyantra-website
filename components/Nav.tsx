@@ -7,9 +7,8 @@ export function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-6 py-4 sm:px-10 sm:py-5 md:px-14">
       <nav className="flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 text-ink">
-          <Logo className="h-6 w-6" />
-          <span className="text-base font-semibold tracking-tight">Atyantra</span>
+        <Link href="/" className="text-ink">
+          <Logo className="text-sm" />
         </Link>
         <ul className="hidden gap-8 md:flex">
           {navLinks.map((l) => (

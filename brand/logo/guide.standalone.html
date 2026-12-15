@@ -1,0 +1,248 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>
+<title>Atyantra Wordmark Guide</title>
+<style>
+  :root{
+    --ink:#191919; --ink-muted: rgb(25 25 25 / .62); --ink-faint: rgb(25 25 25 / .38);
+    --bg:#FAFAF8; --panel:#FFFFFF; --line: rgb(25 25 25 / .12); --accent:#1F4B3F;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#F3F1EC; --ink-muted: rgb(243 241 236 / .64); --ink-faint: rgb(243 241 236 / .36);
+      --bg:#141311; --panel:#1C1B18; --line: rgb(243 241 236 / .14); --accent:#5FA98C;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#F3F1EC; --ink-muted: rgb(243 241 236 / .64); --ink-faint: rgb(243 241 236 / .36);
+    --bg:#141311; --panel:#1C1B18; --line: rgb(243 241 236 / .14); --accent:#5FA98C;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;
+    padding-block:64px; padding-left:max(20px, env(safe-area-inset-left,0px)); padding-right:max(20px, env(safe-area-inset-right,0px));}
+  .page{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:56px;}
+
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;}
+  h1{font-family:'Libre Caslon Display',serif;font-weight:400;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-0.005em;margin:0 0 12px;text-wrap:balance;}
+  h2{font-family:'Libre Caslon Display',serif;font-weight:400;font-size:clamp(22px,3vw,28px);margin:0 0 4px;letter-spacing:-0.005em;}
+  p{line-height:1.6;color:var(--ink-muted);margin:0;}
+  .lede{font-size:17px;max-width:62ch;}
+
+  section{display:flex;flex-direction:column;gap:20px;}
+  .section-head{display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--line);padding-bottom:16px;}
+  .section-head p{font-size:14px;}
+
+  /* hero wordmark showcase */
+  .hero-mark{
+    background:var(--ink); border-radius:4px; padding:56px 24px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-mark .word{
+    font-family:'Inter',sans-serif; font-weight:700; text-transform:uppercase;
+    letter-spacing:0.3em; color:var(--bg); font-size:clamp(28px,6vw,56px); padding-left:0.3em;
+  }
+  :root[data-theme="dark"] .hero-mark .word, @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hero-mark .word{ color:#141311; } }
+
+  .spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+  .spec-cell{background:var(--panel);padding:18px 20px;display:flex;flex-direction:column;gap:4px;}
+  .spec-cell .label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);}
+  .spec-cell .value{font-size:15px;font-weight:600;}
+  .spec-cell .value .mono{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--ink-muted);}
+
+  /* clearspace diagram */
+  .clearspace-demo{
+    background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:40px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cs-box{position:relative; display:inline-block;}
+  .cs-box .guide{position:absolute; border:1px dashed var(--accent); opacity:.55;}
+  .cs-box .word{font-family:'Inter',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:0.3em;color:var(--ink);font-size:34px;padding:0 0.3em;white-space:nowrap;display:block;}
+  .cs-label{position:absolute; font-family:var(--mono); font-size:10px; color:var(--accent); letter-spacing:.06em;}
+
+  /* size ladder */
+  .ladder{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+  .ladder-row{display:grid; grid-template-columns: 110px 1fr 90px; align-items:center; gap:16px; padding:14px 20px; border-bottom:1px solid var(--line); background:var(--panel);}
+  .ladder-row:last-child{border-bottom:none;}
+  .ladder-row .px{font-family:var(--mono); font-size:12px; color:var(--ink-faint);}
+  .ladder-row .note{font-size:12px; color:var(--ink-muted); text-align:right;}
+  .ladder-word{font-family:'Inter',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:0.3em;color:var(--ink);}
+
+  /* color swatches */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+  .swatch{border:1px solid var(--line); border-radius:4px; overflow:hidden; background:var(--panel);}
+  .swatch .fill{height:88px; display:flex; align-items:center; justify-content:center;}
+  .swatch .fill .word{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;font-size:18px;padding-left:0.25em;}
+  .swatch .meta{padding:12px 14px; display:flex; flex-direction:column; gap:2px;}
+  .swatch .meta .name{font-size:13px;font-weight:600;}
+  .swatch .meta .hex{font-family:var(--mono);font-size:12px;color:var(--ink-muted);}
+
+  /* dos donts */
+  .dd-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:560px){.dd-grid{grid-template-columns:1fr;}}
+  .dd-card{border-radius:4px; padding:20px; display:flex; flex-direction:column; gap:14px; align-items:center; border:1px solid var(--line);}
+  .dd-card.do{background: color-mix(in srgb, var(--accent) 7%, var(--panel));}
+  .dd-card.dont{background: var(--panel);}
+  .dd-tag{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; align-self:flex-start;}
+  .dd-card.do .dd-tag{color:#3f7d4a;}
+  .dd-card.dont .dd-tag{color:#b3461e;}
+  .dd-demo{background:#fff; border:1px solid var(--line); border-radius:3px; padding:22px 16px; display:flex; align-items:center; justify-content:center; width:100%;}
+  .dd-demo .word{font-family:'Inter',sans-serif; font-weight:700; text-transform:uppercase; color:#191919;}
+  .dd-caption{font-size:12px; color:var(--ink-muted); text-align:center;}
+
+  /* file tree */
+  .filetree{font-family:var(--mono); font-size:13px; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:20px 24px; line-height:1.9; color:var(--ink-muted); overflow-x:auto;}
+  .filetree .dir{color:var(--ink); font-weight:500;}
+  .filetree .comment{color:var(--ink-faint);}
+
+  footer{border-top:1px solid var(--line); padding-top:20px; font-size:12px; color:var(--ink-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
+</style>
+
+<div class="page">
+
+  <section>
+    <p class="kicker">Atyantra — Brand Asset Reference</p>
+    <h1>The wordmark, measured.</h1>
+    <p class="lede">Every dimension, spacing rule, color value, and export size behind the ATYANTRA logo — so anyone using it gets it exactly right, without asking.</p>
+  </section>
+
+  <section>
+    <div class="hero-mark"><span class="word">Atyantra</span></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Core spec</h2>
+      <p>The wordmark is text, not an icon — these four values define it completely.</p>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-cell"><span class="label">Typeface</span><span class="value">Inter</span></div>
+      <div class="spec-cell"><span class="label">Weight</span><span class="value">700 <span class="mono">(Bold)</span></span></div>
+      <div class="spec-cell"><span class="label">Case</span><span class="value">UPPERCASE</span></div>
+      <div class="spec-cell"><span class="label">Letter-spacing</span><span class="value">0.3em <span class="mono">(tracking)</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Clearspace &amp; minimum size</h2>
+      <p>Keep other elements out of the dashed zone. Don't run the mark narrower than ~120px wide.</p>
+    </div>
+    <div class="clearspace-demo">
+      <div class="cs-box" style="padding:38px 56px;">
+        <div class="guide" style="inset:0;"></div>
+        <span class="cs-label" style="top:8px; left:50%; transform:translateX(-50%);">clearspace = cap-height of "A"</span>
+        <span class="word">Atyantra</span>
+      </div>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-cell"><span class="label">Clearspace rule</span><span class="value">1× cap-height, all sides</span></div>
+      <div class="spec-cell"><span class="label">Minimum width</span><span class="value">120px</span></div>
+      <div class="spec-cell"><span class="label">Below minimum</span><span class="value">tracking reads as broken</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Export sizes</h2>
+      <p>Every PNG ships at these widths (wordmark is wide/short — sized by width, not a square canvas). Full set: ink/white × transparent/solid-bg = 24 files.</p>
+    </div>
+    <div class="ladder">
+      <div class="ladder-row"><span class="px">2400px</span><span class="ladder-word" style="font-size:28px;">ATYANTRA</span><span class="note">print, large format</span></div>
+      <div class="ladder-row"><span class="px">1600px</span><span class="ladder-word" style="font-size:22px;">ATYANTRA</span><span class="note">deck covers, hero use</span></div>
+      <div class="ladder-row"><span class="px">1200px</span><span class="ladder-word" style="font-size:18px;">ATYANTRA</span><span class="note">social headers</span></div>
+      <div class="ladder-row"><span class="px">800px</span><span class="ladder-word" style="font-size:14px;">ATYANTRA</span><span class="note">docs, email signatures</span></div>
+      <div class="ladder-row"><span class="px">400px</span><span class="ladder-word" style="font-size:9px;">ATYANTRA</span><span class="note">inline web use</span></div>
+      <div class="ladder-row"><span class="px">200px</span><span class="ladder-word" style="font-size:6px;">ATYANTRA</span><span class="note">near the floor — avoid going smaller</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Color variants</h2>
+      <p>Monochrome only — no secondary brand accent is defined yet.</p>
+    </div>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="fill" style="background:#FFFFFF; border-bottom:1px solid var(--line);"><span class="word" style="color:#191919;">Atyantra</span></div>
+        <div class="meta"><span class="name">Ink on light</span><span class="hex">#191919 on #FFFFFF</span></div>
+      </div>
+      <div class="swatch">
+        <div class="fill" style="background:#191919;"><span class="word" style="color:#FFFFFF;">Atyantra</span></div>
+        <div class="meta"><span class="name">White on dark</span><span class="hex">#FFFFFF on #191919</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Do / don't</h2>
+      <p>The tracking and weight are the whole identity — protect them.</p>
+    </div>
+    <div class="dd-grid">
+      <div class="dd-card do">
+        <span class="dd-tag">Do</span>
+        <div class="dd-demo"><span class="word" style="font-size:20px; letter-spacing:0.3em; padding-left:0.3em;">ATYANTRA</span></div>
+        <p class="dd-caption">Bold, uppercase, 0.3em tracking — as specified.</p>
+      </div>
+      <div class="dd-card dont">
+        <span class="dd-tag">Don't</span>
+        <div class="dd-demo"><span class="word" style="font-size:20px; letter-spacing:0; font-weight:400;">Atyantra</span></div>
+        <p class="dd-caption">Tighten tracking, mix case, or lighten the weight.</p>
+      </div>
+      <div class="dd-card do">
+        <span class="dd-tag">Do</span>
+        <div class="dd-demo"><span class="word" style="font-size:20px; letter-spacing:0.3em; padding-left:0.3em; transform:scaleX(1);">ATYANTRA</span></div>
+        <p class="dd-caption">Scale uniformly — width and height together.</p>
+      </div>
+      <div class="dd-card dont">
+        <span class="dd-tag">Don't</span>
+        <div class="dd-demo"><span class="word" style="font-size:20px; letter-spacing:0.3em; padding-left:0.3em; transform:scaleX(1.6); display:inline-block;">ATYANTRA</span></div>
+        <p class="dd-caption">Stretch the aspect ratio in either direction.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Where it lives in code</h2>
+      <p><code>components/Logo.tsx</code> renders the wordmark as live text on the Next.js site — not an image — so it inherits color and stays crisp at any size.</p>
+    </div>
+    <div class="filetree">
+<span class="comment">// components/Logo.tsx</span><br>
+export function Logo({ className }) {<br>
+&nbsp;&nbsp;return (<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;span className={<span class="dir">`font-bold uppercase tracking-[0.3em] ${className}`</span>}&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Atyantra<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/span&gt;<br>
+&nbsp;&nbsp;)<br>
+}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Asset kit contents</h2>
+      <p>Full exports live in <code>brand/logo/</code> at the repo root.</p>
+    </div>
+    <div class="filetree">
+<span class="dir">brand/logo/</span><br>
+&nbsp;&nbsp;BRAND_GUIDE.md&nbsp;&nbsp;&nbsp;<span class="comment">— full written usage guide</span><br>
+&nbsp;&nbsp;<span class="dir">png/</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;wordmark-ink-transparent-{200..2400}.png<br>
+&nbsp;&nbsp;&nbsp;&nbsp;wordmark-white-transparent-{200..2400}.png<br>
+&nbsp;&nbsp;&nbsp;&nbsp;wordmark-ink-on-light-{200..2400}.png<br>
+&nbsp;&nbsp;&nbsp;&nbsp;wordmark-white-on-dark-{200..2400}.png<br>
+&nbsp;&nbsp;<span class="dir">favicon/</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;favicon-{16,32,48,180,192,512}.png&nbsp;&nbsp;<span class="comment">— interim "A" monogram</span><br>
+&nbsp;&nbsp;export.js&nbsp;&nbsp;&nbsp;<span class="comment">— regenerates the full kit from source</span>
+    </div>
+  </section>
+
+  <footer>
+    <span>Atyantra Wordmark Guide — v1</span>
+    <span>Generated 2026-10-02</span>
+  </footer>
+
+</div>
+</body></html>

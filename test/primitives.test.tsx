@@ -8,12 +8,9 @@ import { SectionHeading } from '@/components/SectionHeading'
 import { PillarCard } from '@/components/PillarCard'
 
 describe('primitives', () => {
-  it('Logo renders a 256 viewBox svg using currentColor', () => {
-    const { container } = render(<Logo className="w-6 h-6" />)
-    const svg = container.querySelector('svg')!
-    expect(svg).toHaveAttribute('viewBox', '0 0 256 256')
-    expect(svg).toHaveAttribute('fill', 'currentColor')
-    expect(svg).toHaveClass('w-6', 'h-6')
+  it('Logo renders the ATYANTRA wordmark', () => {
+    render(<Logo className="text-sm" />)
+    expect(screen.getByText('Atyantra')).toBeInTheDocument()
   })
   it('MetaLabel renders its text', () => {
     render(<MetaLabel>THE PROBLEM</MetaLabel>)

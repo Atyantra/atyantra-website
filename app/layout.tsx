@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Inter, Libre_Caslon_Display } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -11,11 +11,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const libreCaslonDisplay = Libre_Caslon_Display({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  weight: ["400"],
+  variable: "--font-caslon",
   display: "swap",
 });
 
@@ -39,7 +38,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${newsreader.variable}`}
+      className={`${inter.variable} ${libreCaslonDisplay.variable}`}
     >
       <body className="bg-ground text-ink font-sans antialiased">
         <a href="#main" className="skip-link">Skip to content</a>

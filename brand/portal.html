@@ -1,0 +1,538 @@
+<title>Atyantra Brand Portal</title>
+<style>
+  :root{
+    --ink:#191919; --ink-muted: rgb(25 25 25 / .62); --ink-faint: rgb(25 25 25 / .38);
+    --bg:#FBFBFA; --panel:#FFFFFF; --line: rgb(25 25 25 / .12); --accent:#1F4B3F;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace; --serif:'Libre Caslon Display',Georgia,serif; --sans:'Inter',sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#F3F1EC; --ink-muted: rgb(243 241 236 / .64); --ink-faint: rgb(243 241 236 / .36);
+      --bg:#141311; --panel:#1C1B18; --line: rgb(243 241 236 / .14); --accent:#5FA98C;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#F3F1EC; --ink-muted: rgb(243 241 236 / .64); --ink-faint: rgb(243 241 236 / .36);
+    --bg:#141311; --panel:#1C1B18; --line: rgb(243 241 236 / .14); --accent:#5FA98C;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);}
+  a{color:inherit;}
+  code{font-family:var(--mono);}
+
+  .shell{display:grid; grid-template-columns:220px 1fr; min-height:100%;}
+  @media (max-width:760px){ .shell{grid-template-columns:1fr;} .sidenav{position:static; height:auto; border-right:none; border-bottom:1px solid var(--line);} }
+
+  .sidenav{
+    position:sticky; top:env(safe-area-inset-top,0px); align-self:start; height:100dvh;
+    border-right:1px solid var(--line); padding:28px 20px; display:flex; flex-direction:column; gap:22px; overflow-y:auto;
+  }
+  .brand-tag{font-family:var(--sans); font-weight:700; text-transform:uppercase; letter-spacing:0.25em; font-size:13px; padding-left:0.25em;}
+  .brand-sub{font-family:var(--mono); font-size:10px; color:var(--ink-faint); letter-spacing:.08em; text-transform:uppercase; margin-top:-14px;}
+  .navlist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px;}
+  .navlist a{display:block; padding:7px 10px; border-radius:3px; font-size:13px; color:var(--ink-muted); text-decoration:none;}
+  .navlist a:hover{color:var(--ink); background:var(--line);}
+  .navlist .grp{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-faint); margin:14px 0 2px; padding:0 10px;}
+
+  main{padding: 64px max(20px, env(safe-area-inset-right,0px)) 120px max(28px, env(safe-area-inset-left,0px));}
+  .wrap{max-width:860px; margin:0 auto; display:flex; flex-direction:column; gap:96px;}
+
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;}
+  h1.page-title{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-0.005em;margin:0 0 14px;text-wrap:balance;}
+  h2{font-family:var(--serif); font-weight:400; font-size:clamp(23px,3vw,28px); margin:0 0 4px; letter-spacing:-0.005em; scroll-margin-top:24px;}
+  h3{font-family:var(--sans); font-weight:600; font-size:15px; margin:0 0 2px;}
+  p{line-height:1.65; color:var(--ink-muted); margin:0;}
+  .lede{font-size:17px; max-width:62ch;}
+
+  section{display:flex;flex-direction:column;gap:22px;}
+  .section-head{display:flex;flex-direction:column;gap:3px;border-bottom:1px solid var(--line);padding-bottom:18px;}
+  .section-head p{font-size:14px; max-width:60ch;}
+
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:4px;}
+  .spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+  .spec-cell{background:var(--panel);padding:16px 18px;display:flex;flex-direction:column;gap:4px;}
+  .spec-cell .label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);}
+  .spec-cell .value{font-size:14px;font-weight:600;}
+  .spec-cell .value .m{font-family:var(--mono);font-weight:400;font-size:12.5px;color:var(--ink-muted);}
+
+  .pill{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.08em; padding:4px 9px; border-radius:99px; border:1px solid var(--line); color:var(--ink-muted); width:fit-content;}
+
+  .hero-mark{background:var(--ink); border-radius:4px; padding:56px 24px; display:flex; align-items:center; justify-content:center;}
+  .hero-mark .word{font-family:var(--sans); font-weight:700; text-transform:uppercase; letter-spacing:0.3em; color:var(--bg); font-size:clamp(26px,6vw,52px); padding-left:0.3em;}
+  :root[data-theme="dark"] .hero-mark .word{color:#141311;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hero-mark .word{ color:#141311; } }
+
+  .clearspace-demo{background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:40px; display:flex; align-items:center; justify-content:center;}
+  .cs-box{position:relative; display:inline-block; padding:38px 56px;}
+  .cs-box .guide{position:absolute; inset:0; border:1px dashed var(--accent); opacity:.55;}
+  .cs-box .word{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:0.3em;color:var(--ink);font-size:30px;padding:0 0.3em;white-space:nowrap;display:block;}
+  .cs-label{position:absolute; top:8px; left:50%; transform:translateX(-50%); font-family:var(--mono); font-size:10px; color:var(--accent); letter-spacing:.06em; white-space:nowrap;}
+
+  .ladder{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+  .ladder-row{display:grid; grid-template-columns: 90px 1fr 170px; align-items:center; gap:16px; padding:13px 18px; border-bottom:1px solid var(--line); background:var(--panel);}
+  .ladder-row:last-child{border-bottom:none;}
+  .ladder-row .px{font-family:var(--mono); font-size:11.5px; color:var(--ink-faint);}
+  .ladder-row .note{font-size:11.5px; color:var(--ink-muted); text-align:right;}
+  .ladder-word{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:0.3em;color:var(--ink);}
+
+  .dd-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:560px){.dd-grid{grid-template-columns:1fr;}}
+  .dd-card{border-radius:4px; padding:18px; display:flex; flex-direction:column; gap:12px; align-items:center; border:1px solid var(--line);}
+  .dd-card.do{background: color-mix(in srgb, var(--accent) 9%, var(--panel));}
+  .dd-card.dont{background: color-mix(in srgb, #9A3B2E 7%, var(--panel));}
+  .dd-tag{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; align-self:flex-start;}
+  .dd-card.do .dd-tag{color:var(--accent);} .dd-card.dont .dd-tag{color:#9A3B2E;}
+  .dd-demo{background:#fff; border:1px solid var(--line); border-radius:3px; padding:20px 16px; display:flex; align-items:center; justify-content:center; width:100%;}
+  .dd-caption{font-size:11.5px; color:var(--ink-muted); text-align:center;}
+
+  .swatch-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px;}
+  .swatch{border:1px solid var(--line); border-radius:4px; overflow:hidden; background:var(--panel);}
+  .swatch .fill{height:92px;}
+  .swatch .meta{padding:13px 15px; display:flex; flex-direction:column; gap:3px;}
+  .swatch .meta .name{font-size:13px; font-weight:600;}
+  .swatch .meta .use{font-size:11.5px; color:var(--ink-muted); line-height:1.5;}
+  .swatch .meta .hex{font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); margin-top:3px;}
+
+  .contrast-table{width:100%; border-collapse:collapse; font-size:13px;}
+  .contrast-table th, .contrast-table td{padding:10px 14px; text-align:left; border-bottom:1px solid var(--line);}
+  .contrast-table th{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-faint); font-weight:500;}
+  .ratio-ok{color:var(--accent); font-weight:600;}
+
+  .bg-demo-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .bg-demo{flex:1; min-width:180px; border-radius:4px; display:flex; align-items:center; justify-content:center; height:84px; font-weight:700; text-transform:uppercase; letter-spacing:0.2em; font-size:13px;}
+
+  .type-sample{border:1px solid var(--line); border-radius:4px; padding:24px 22px; background:var(--panel); display:flex; flex-direction:column; gap:10px;}
+  .type-sample .fam{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-faint);}
+  .type-sample .abc{font-size:15px; color:var(--ink-muted); line-height:1.5;}
+  .scale-row{display:grid; grid-template-columns:120px 1fr 90px; align-items:baseline; gap:16px; padding:14px 0; border-bottom:1px solid var(--line);}
+  .scale-row:last-child{border-bottom:none;}
+  .scale-row .role{font-family:var(--mono); font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em;}
+  .scale-row .size-note{font-family:var(--mono); font-size:11px; color:var(--ink-muted); text-align:right;}
+
+  .icon-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(84px,1fr)); gap:10px;}
+  .icon-tile{aspect-ratio:1; border:1px solid var(--line); border-radius:4px; display:flex; align-items:center; justify-content:center; background:var(--panel);}
+  .icon-tile svg{width:26px; height:26px; stroke:var(--ink); stroke-width:1.75; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+
+  .photo-demo{aspect-ratio:16/8; border-radius:4px; overflow:hidden; position:relative; background: linear-gradient(120deg, #2b2f38 0%, #1a1d22 100%);}
+  .photo-demo::after{content:""; position:absolute; inset:0; background: repeating-linear-gradient(100deg, rgb(255 255 255 / .03) 0 2px, transparent 2px 7px);}
+  .photo-demo .cap{position:absolute; left:16px; bottom:14px; font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:rgb(255 255 255 / .7);}
+
+  .voice-pair{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:560px){.voice-pair{grid-template-columns:1fr;}}
+  .voice-card{border:1px solid var(--line); border-radius:4px; padding:18px 20px; background:var(--panel); display:flex; flex-direction:column; gap:8px;}
+  .voice-card .tag{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.1em;}
+  .voice-card.do .tag{color:var(--accent);} .voice-card.dont .tag{color:#9A3B2E;}
+  .voice-card .line{font-size:14.5px;}
+
+  footer{border-top:1px solid var(--line); padding-top:20px; font-size:12px; color:var(--ink-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
+
+  /* ---- collateral mockups ---- */
+  .todo{font-family:var(--mono); font-size:10.5px; color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, transparent); padding:1px 6px; border-radius:3px;}
+  .collateral-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;}
+  .mock{background:#fff; color:#191919; border:1px solid var(--line); border-radius:3px; box-shadow:0 1px 3px rgb(0 0 0 / .06); overflow:hidden;}
+  .mock-cap{font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;}
+
+  .letterhead{aspect-ratio:1/1.2; padding:28px 26px; display:flex; flex-direction:column; justify-content:space-between; font-size:10px;}
+  .letterhead .word{font-family:var(--sans); font-weight:700; letter-spacing:0.25em; text-transform:uppercase; font-size:13px; padding-left:.25em;}
+  .letterhead .body{font-size:9px; line-height:1.7; color:#444; max-width:80%; margin-top:30px;}
+  .letterhead .foot{font-size:7.5px; color:#999; line-height:1.6; border-top:1px solid #eee; padding-top:8px;}
+
+  .bizcard{aspect-ratio:1.75/1; padding:20px; display:flex; flex-direction:column; justify-content:space-between;}
+  .bizcard .word{font-family:var(--sans); font-weight:700; letter-spacing:0.2em; text-transform:uppercase; font-size:11px; padding-left:.2em;}
+  .bizcard .person{font-size:10px; line-height:1.5;}
+  .bizcard .person .nm{font-weight:600;}
+  .bizcard .person .ti{color:#777; font-size:9px;}
+  .bizcard .contact{font-size:7.5px; color:#888; line-height:1.6;}
+
+  .envelope{aspect-ratio:1.9/1; padding:22px; display:flex; flex-direction:column; justify-content:space-between;}
+  .envelope .word{font-family:var(--sans); font-weight:700; letter-spacing:0.2em; text-transform:uppercase; font-size:10px; padding-left:.2em;}
+  .envelope .ret{font-size:7.5px; color:#888; line-height:1.6;}
+  .envelope .to{align-self:flex-end; font-size:9px; color:#333; line-height:1.6; text-align:right;}
+
+  .emailsig{padding:18px 20px; font-size:11px; display:flex; gap:14px; align-items:center;}
+  .emailsig .bar{width:2px; align-self:stretch; background:var(--accent);}
+  .emailsig .nm{font-weight:700;}
+  .emailsig .ti{color:#777; font-size:10px;}
+  .emailsig .meta{font-size:9.5px; color:#999; margin-top:4px; line-height:1.6;}
+
+  /* ---- case study ---- */
+  .cs-cover{background:#191919; color:#fff; border-radius:4px; padding:40px 32px; display:flex; flex-direction:column; gap:14px; justify-content:flex-end; aspect-ratio:16/10;}
+  .cs-cover .tag{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:rgb(255 255 255 / .55);}
+  .cs-cover h4{font-family:var(--serif); font-weight:400; font-size:clamp(20px,3vw,30px); margin:0; line-height:1.15;}
+  .cs-sections{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+  .cs-row{background:var(--panel); padding:16px 20px; display:grid; grid-template-columns:120px 1fr; gap:16px;}
+  .cs-row .k{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent);}
+  .cs-row .v{font-size:13px; color:var(--ink-muted);}
+  .cs-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+  .cs-stat{background:var(--panel); padding:16px; text-align:center;}
+  .cs-stat .num{font-family:var(--serif); font-size:28px; color:var(--accent);}
+  .cs-stat .lbl{font-family:var(--mono); font-size:9px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); margin-top:2px;}
+  .cs-quote{border-left:2px solid var(--accent); padding:4px 0 4px 20px; font-family:var(--serif); font-size:18px; font-style:italic; color:var(--ink); line-height:1.5;}
+  .cs-quote cite{display:block; font-family:var(--mono); font-style:normal; font-size:10.5px; color:var(--ink-faint); margin-top:10px; text-transform:uppercase; letter-spacing:.06em;}
+
+  /* ---- components ---- */
+  .comp-block{display:flex; flex-direction:column; gap:12px; border:1px solid var(--line); border-radius:4px; padding:22px; background:var(--panel);}
+  .comp-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center;}
+  .comp-src{font-family:var(--mono); font-size:11px; color:var(--ink-faint); margin-top:4px;}
+  .btn-primary{display:inline-flex; align-items:center; border-radius:8px; background:#191919; color:#fff; font-weight:500; font-size:14px; padding:10px 20px; text-decoration:none;}
+  .btn-input{width:220px; border:1px solid var(--line); background:#fff; padding:8px 12px; font-size:13px; color:#191919; border-radius:0;}
+  .feat-row{display:flex; align-items:center; justify-content:space-between; background:#F4F3F3; padding:14px 18px; font-size:13px; width:100%; max-width:420px;}
+  .pillar-demo{display:grid; grid-template-columns:50px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); max-width:420px;}
+  .pillar-demo .n{font-family:var(--serif); font-size:26px; color:var(--ink-faint);}
+</style>
+
+<div class="shell">
+  <nav class="sidenav">
+    <div>
+      <div class="brand-tag">Atyantra</div>
+      <div class="brand-sub">Brand Reference</div>
+    </div>
+    <ul class="navlist">
+      <li class="grp">Mark</li>
+      <li><a href="#wordmark">Wordmark</a></li>
+      <li><a href="#palette">Palette</a></li>
+      <li><a href="#type">Type</a></li>
+      <li class="grp">Surface</li>
+      <li><a href="#marks">Pictograms</a></li>
+      <li><a href="#imagery">Imagery</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li class="grp">Materials</li>
+      <li><a href="#collateral">Collateral</a></li>
+      <li><a href="#case-study">Case study</a></li>
+      <li><a href="#components">Components</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="wrap">
+
+      <section>
+        <p class="kicker">Atyantra — Brand Reference</p>
+        <h1 class="page-title">How the parts fit together.</h1>
+        <p class="lede">The wordmark, the palette, the type, and the writing rules that make Atyantra material read as one thing, wherever it shows up. Values here are pulled straight from the shipped site — not aspirational, not a separate deck.</p>
+        <span class="pill">Rev. 2026-10-02</span>
+      </section>
+
+      <!-- WORDMARK -->
+      <section id="wordmark">
+        <div class="section-head">
+          <h2>Wordmark</h2>
+          <p>Atyantra has one mark: the name itself, set in heavy tracked caps. No symbol, no monogram, no icon travels with it.</p>
+        </div>
+
+        <div class="hero-mark"><span class="word">Atyantra</span></div>
+
+        <div class="spec-grid">
+          <div class="spec-cell"><span class="label">Typeface</span><span class="value">Inter</span></div>
+          <div class="spec-cell"><span class="label">Weight</span><span class="value">700 <span class="m">Bold</span></span></div>
+          <div class="spec-cell"><span class="label">Case</span><span class="value">UPPERCASE</span></div>
+          <div class="spec-cell"><span class="label">Tracking</span><span class="value">0.3em</span></div>
+        </div>
+
+        <h3>Keep-out zone</h3>
+        <div class="clearspace-demo">
+          <div class="cs-box">
+            <div class="guide"></div>
+            <span class="cs-label">keep-out = cap-height of "A"</span>
+            <span class="word">Atyantra</span>
+          </div>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-cell"><span class="label">Keep-out</span><span class="value">1× cap-height, all sides</span></div>
+          <div class="spec-cell"><span class="label">Floor width</span><span class="value">120px on screen</span></div>
+          <div class="spec-cell"><span class="label">Under the floor</span><span class="value">tracking reads as gaps, not type</span></div>
+        </div>
+
+        <h3>Export widths</h3>
+        <div class="ladder">
+          <div class="ladder-row"><span class="px">2400px</span><span class="ladder-word" style="font-size:26px;">ATYANTRA</span><span class="note">print, large format</span></div>
+          <div class="ladder-row"><span class="px">1600px</span><span class="ladder-word" style="font-size:20px;">ATYANTRA</span><span class="note">deck covers, hero use</span></div>
+          <div class="ladder-row"><span class="px">1200px</span><span class="ladder-word" style="font-size:16px;">ATYANTRA</span><span class="note">social headers</span></div>
+          <div class="ladder-row"><span class="px">800px</span><span class="ladder-word" style="font-size:13px;">ATYANTRA</span><span class="note">docs, email signatures</span></div>
+          <div class="ladder-row"><span class="px">400px</span><span class="ladder-word" style="font-size:9px;">ATYANTRA</span><span class="note">inline web use</span></div>
+          <div class="ladder-row"><span class="px">200px</span><span class="ladder-word" style="font-size:6px;">ATYANTRA</span><span class="note">floor — don't go smaller</span></div>
+        </div>
+
+        <h3>On light, on dark</h3>
+        <div class="swatch-row">
+          <div class="swatch"><div class="fill" style="background:#FFFFFF; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--line);"><span style="font-family:var(--sans); font-weight:700; letter-spacing:.25em; text-transform:uppercase; padding-left:.25em; color:#191919;">Atyantra</span></div><div class="meta"><span class="name">Ink on light</span><span class="hex">#191919 on #FFFFFF</span></div></div>
+          <div class="swatch"><div class="fill" style="background:#191919; display:flex; align-items:center; justify-content:center;"><span style="font-family:var(--sans); font-weight:700; letter-spacing:.25em; text-transform:uppercase; padding-left:.25em; color:#FFFFFF;">Atyantra</span></div><div class="meta"><span class="name">White on dark</span><span class="hex">#FFFFFF on #191919</span></div></div>
+        </div>
+
+        <h3>Holds / breaks</h3>
+        <div class="dd-grid">
+          <div class="dd-card do"><span class="dd-tag">Holds</span><div class="dd-demo"><span style="font-family:var(--sans); font-weight:700; letter-spacing:0.3em; padding-left:0.3em; text-transform:uppercase; font-size:19px; color:#191919;">ATYANTRA</span></div><p class="dd-caption">Bold, uppercase, 0.3em tracking.</p></div>
+          <div class="dd-card dont"><span class="dd-tag">Breaks</span><div class="dd-demo"><span style="font-family:var(--sans); font-weight:400; letter-spacing:0; font-size:19px; color:#191919;">Atyantra</span></div><p class="dd-caption">Tighter tracking, mixed case, lighter weight.</p></div>
+          <div class="dd-card do"><span class="dd-tag">Holds</span><div class="dd-demo"><span style="font-family:var(--sans); font-weight:700; letter-spacing:0.3em; padding-left:0.3em; text-transform:uppercase; font-size:19px; color:#191919;">ATYANTRA</span></div><p class="dd-caption">Width and height scale together.</p></div>
+          <div class="dd-card dont"><span class="dd-tag">Breaks</span><div class="dd-demo"><span style="font-family:var(--sans); font-weight:700; letter-spacing:0.3em; padding-left:0.3em; text-transform:uppercase; font-size:19px; color:#191919; display:inline-block; transform:scaleX(1.6);">ATYANTRA</span></div><p class="dd-caption">Aspect ratio stretched.</p></div>
+        </div>
+      </section>
+
+      <!-- PALETTE -->
+      <section id="palette">
+        <div class="section-head">
+          <h2>Palette</h2>
+          <p>Ink and ground carry the whole interface. One accent — a deep, quiet green — marks what's interactive. Nothing else is colored.</p>
+        </div>
+
+        <h3>Surface colors</h3>
+        <div class="swatch-row">
+          <div class="swatch"><div class="fill" style="background:#191919;"></div><div class="meta"><span class="name">Ink</span><span class="use">Text, borders, fills, icon strokes.</span><span class="hex">#191919</span></div></div>
+          <div class="swatch"><div class="fill" style="background:#FBFBFA; border-bottom:1px solid var(--line);"></div><div class="meta"><span class="name">Ground</span><span class="use">Page background.</span><span class="hex">#FBFBFA</span></div></div>
+          <div class="swatch"><div class="fill" style="background:#FFFFFF; border-bottom:1px solid var(--line);"></div><div class="meta"><span class="name">Panel</span><span class="use">Cards, raised surfaces.</span><span class="hex">#FFFFFF</span></div></div>
+          <div class="swatch"><div class="fill" style="background:#1F4B3F; display:flex; align-items:center; justify-content:center;"><span style="font-family:var(--mono); font-size:11px; color:#fff;">accent</span></div><div class="meta"><span class="name">Accent</span><span class="use">Link hover, graph pulse — nothing else.</span><span class="hex">#1F4B3F</span></div></div>
+        </div>
+
+        <h3>Text on ground</h3>
+        <table class="contrast-table">
+          <tr><th>Token</th><th>Opacity</th><th>Use</th><th>Contrast</th></tr>
+          <tr><td>ink</td><td>100%</td><td>Headings</td><td class="ratio-ok">AAA</td></tr>
+          <tr><td>ink-muted</td><td>60%</td><td>Body copy</td><td class="ratio-ok">AA ≥4.5:1</td></tr>
+          <tr><td>ink-faint</td><td>40%</td><td>Captions, hairline labels</td><td class="ratio-ok">AA large ≥3:1</td></tr>
+        </table>
+        <p style="font-size:12px;">Nothing lighter than 40% ink carries meaning. No gradients in the chrome anywhere on the site.</p>
+
+        <h3>Where ink and ground sit</h3>
+        <div class="bg-demo-row">
+          <div class="bg-demo" style="background:#FBFBFA; color:#191919; border:1px solid var(--line);">Ink on Ground</div>
+          <div class="bg-demo" style="background:#191919; color:#FBFBFA;">Ground on Ink</div>
+          <div class="bg-demo" style="background:#1F4B3F; color:#fff;">White on Accent</div>
+        </div>
+      </section>
+
+      <!-- TYPE -->
+      <section id="type">
+        <div class="section-head">
+          <h2>Type</h2>
+          <p>Two faces. One carries structure, one carries weight — they don't trade jobs.</p>
+        </div>
+
+        <div class="swatch-row">
+          <div class="type-sample">
+            <span class="fam">Structure — Inter</span>
+            <span style="font-family:var(--sans); font-weight:700; font-size:30px;">Aa Bb Cc</span>
+            <span class="abc">UI, labels, buttons, nav, body copy, the wordmark itself. Weights 300–700.</span>
+          </div>
+          <div class="type-sample">
+            <span class="fam">Weight — Libre Caslon Display</span>
+            <span style="font-family:var(--serif); font-weight:400; font-size:30px;">Aa Bb Cc</span>
+            <span class="abc">Headlines and section titles only. A single weight, used sparingly — never body copy, never UI chrome.</span>
+          </div>
+        </div>
+
+        <h3>Scale</h3>
+        <div class="panel" style="padding:4px 20px;">
+          <div class="scale-row"><span class="role">H1</span><span style="font-family:var(--serif); font-weight:400; font-size:clamp(22px,4vw,38px);">Operations, governed.</span><span class="size-note">clamp(28,6.2vw,80)</span></div>
+          <div class="scale-row"><span class="role">H2</span><span style="font-family:var(--serif); font-weight:400; font-size:clamp(20px,3vw,28px);">What the platform does</span><span class="size-note">clamp(28,4.4vw,56)</span></div>
+          <div class="scale-row"><span class="role">Subhead</span><span style="font-family:var(--sans); font-size:17px; color:var(--ink-muted);">Continuous discovery across the estate.</span><span class="size-note">clamp(15.5,…,18.5)</span></div>
+          <div class="scale-row"><span class="role">Body</span><span style="font-family:var(--sans); font-size:15px; color:var(--ink-muted);">Default paragraph copy in cards and sections.</span><span class="size-note">clamp(14,1.2vw,16)</span></div>
+          <div class="scale-row"><span class="role">Label</span><span style="font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.15em; color:var(--ink-faint);">The Platform</span><span class="size-note">clamp(11,.9vw,12.5)</span></div>
+        </div>
+        <p style="font-size:12px;">Headline tracking stays tight (<code>-0.01em</code> at most), set solid — no gradient fills, no shimmer.</p>
+
+        <h3>When the system can't load Google Fonts</h3>
+        <p style="font-size:13px;">Live text in PowerPoint, embeds, or anywhere font loading can't be guaranteed: Inter → <strong>Arial</strong>, Libre Caslon Display → <strong>Georgia</strong>.</p>
+      </section>
+
+      <!-- PICTOGRAMS -->
+      <section id="marks">
+        <div class="section-head">
+          <h2>Pictograms</h2>
+          <p><strong>Proposed — not yet approved.</strong> Nothing ships today. This is a starting direction consistent with the site's restraint: no fills, no color, no decoration.</p>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-cell"><span class="label">Library</span><span class="value">lucide-react <span class="m">already a dependency</span></span></div>
+          <div class="spec-cell"><span class="label">Stroke</span><span class="value">1.75px <span class="m">at 24px size</span></span></div>
+          <div class="spec-cell"><span class="label">Color</span><span class="value">ink only</span></div>
+          <div class="spec-cell"><span class="label">Joins</span><span class="value">round caps/corners</span></div>
+        </div>
+
+        <h3>Starting set</h3>
+        <div class="icon-grid">
+          <div class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div class="icon-tile"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></div>
+          <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+          <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg></div>
+          <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></div>
+          <div class="icon-tile"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></div>
+        </div>
+        <p style="font-size:12px;">A mark earns its place only if it encodes a real state — status, direction, a step in a sequence. Nothing sits on the page purely to look technical.</p>
+      </section>
+
+      <!-- IMAGERY -->
+      <section id="imagery">
+        <div class="section-head">
+          <h2>Imagery</h2>
+          <p><strong>Proposed — extends the one asset in production.</strong> The hero video is the only photographic content shipped today; this generalizes its treatment.</p>
+        </div>
+
+        <div class="photo-demo"><span class="cap">saturate(0.7) · black/30 tint · ambient, not illustrative</span></div>
+
+        <div class="spec-grid">
+          <div class="spec-cell"><span class="label">Saturation</span><span class="value">0.7×</span></div>
+          <div class="spec-cell"><span class="label">Tint</span><span class="value">black at 30%</span></div>
+          <div class="spec-cell"><span class="label">Subject</span><span class="value">real environments <span class="m">infrastructure, operators at work</span></span></div>
+          <div class="spec-cell"><span class="label">Role</span><span class="value">ambient background, never illustrative</span></div>
+        </div>
+        <p style="font-size:12px;">No stock-photo gloss, no staged optimism. Chrome stays monochrome over any image — text flips to white; nothing recolors to match the shot.</p>
+      </section>
+
+      <!-- WRITING -->
+      <section id="writing">
+        <div class="section-head">
+          <h2>Writing</h2>
+          <p>The register of a change record, not a pitch deck. Say what the system does and who stays in control.</p>
+        </div>
+
+        <div class="voice-pair">
+          <div class="voice-card do"><span class="tag">Keep</span><span class="line">"Automation acts only inside approved blast radius."</span></div>
+          <div class="voice-card dont"><span class="tag">Cut</span><span class="line">"Supercharge your ops with game-changing AI!"</span></div>
+          <div class="voice-card do"><span class="tag">Keep</span><span class="line">Sentence case headings, plain verbs, specific nouns.</span></div>
+          <div class="voice-card dont"><span class="tag">Cut</span><span class="line">Title Case Everywhere, adjectives stacked on adjectives.</span></div>
+        </div>
+        <p style="font-size:13px;">No filler, no hype words (revolutionary, seamless, game-changing). Numbers and sequences on the page are real figures, never decoration.</p>
+      </section>
+
+      <!-- COLLATERAL -->
+      <section id="collateral">
+        <div class="section-head">
+          <h2>Collateral</h2>
+          <p>Letterhead, business card, envelope, email signature. Legal entity name, registered address and footer disclaimer are placeholders — <span class="todo">TODO</span>, swap for real text once registered / lawyer-approved.</p>
+        </div>
+
+        <h3>Letterhead &amp; business card</h3>
+        <div class="collateral-grid">
+          <div>
+            <div class="mock-cap">A4 letterhead</div>
+            <div class="mock letterhead">
+              <div class="word">Atyantra</div>
+              <div class="body">[Letter body copy goes here — left-aligned, set in Inter 400, 9pt for print.]</div>
+              <div class="foot">
+                [Legal Entity Name — TODO] · [Registered Address — TODO]<br>
+                contact@atyantra.io · atyantra.io<br>
+                [Standard confidentiality/copyright footer — TODO, pending legal review]
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="mock-cap">Business card — front</div>
+            <div class="mock bizcard">
+              <div class="word">Atyantra</div>
+              <div class="person"><div class="nm">[Full Name]</div><div class="ti">[Title]</div></div>
+            </div>
+            <div class="mock-cap" style="margin-top:14px;">Business card — back</div>
+            <div class="mock bizcard">
+              <div></div>
+              <div class="contact">
+                [phone] · [name]@atyantra.io<br>
+                atyantra.io<br>
+                [Registered Address — TODO]
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Envelope</h3>
+        <div class="mock envelope">
+          <div class="word">Atyantra</div>
+          <div class="ret">[Legal Entity Name — TODO]<br>[Registered Address — TODO]</div>
+          <div class="to">[Recipient Name]<br>[Recipient Address]</div>
+        </div>
+
+        <h3>Email signature</h3>
+        <div class="mock emailsig">
+          <div class="bar"></div>
+          <div>
+            <div class="nm">[Full Name]</div>
+            <div class="ti">[Title], Atyantra</div>
+            <div class="meta">[phone] · [name]@atyantra.io · atyantra.io</div>
+          </div>
+        </div>
+        <p style="font-size:12px;">Standard field set: name, title, phone, email, website, registered address — no photo, no logo image (plain text only, matches site's no-image-in-signature discipline).</p>
+      </section>
+
+      <!-- CASE STUDY -->
+      <section id="case-study">
+        <div class="section-head">
+          <h2>Case study template</h2>
+          <p>Empty shell — populate per real client once one exists. Every bracket below is a placeholder, not sample copy to publish as-is.</p>
+        </div>
+
+        <div class="cs-cover">
+          <span class="tag">Case Study — [Client Industry]</span>
+          <h4>How [Client Name] [result, e.g. "cut incident response time by 70%"]</h4>
+        </div>
+
+        <div class="cs-sections">
+          <div class="cs-row"><span class="k">Challenge</span><span class="v">[2–3 sentences: client's problem before Atyantra — specific, not generic pain language.]</span></div>
+          <div class="cs-row"><span class="k">Solution</span><span class="v">[What was deployed, how, over what timeframe.]</span></div>
+          <div class="cs-row"><span class="k">Results</span><span class="v">[Narrative summary — numbers live in the stat row below, not restated here.]</span></div>
+        </div>
+
+        <div class="cs-stats">
+          <div class="cs-stat"><div class="num">[—%]</div><div class="lbl">metric one</div></div>
+          <div class="cs-stat"><div class="num">[—x]</div><div class="lbl">metric two</div></div>
+          <div class="cs-stat"><div class="num">[—]</div><div class="lbl">metric three</div></div>
+        </div>
+
+        <div class="cs-quote">
+          "[Direct client quote — specific, not a generic endorsement. One sentence beats three.]"
+          <cite>[Name, Title, Client Company]</cite>
+        </div>
+
+        <p style="font-size:12px;">Rule: every number in the stat row must be real and sourced from the client — never estimated or rounded for effect. If a number isn't confirmable, cut it instead of approximating.</p>
+      </section>
+
+      <!-- COMPONENTS -->
+      <section id="components">
+        <div class="section-head">
+          <h2>Components</h2>
+          <p>Pulled directly from <code>components/</code> — these are the live site's actual UI primitives, not a separate invented system.</p>
+        </div>
+
+        <div class="comp-block">
+          <h3>Buttons — <code>CtaButton.tsx</code></h3>
+          <div class="comp-row"><a class="btn-primary" href="#" onclick="return false">Talk to Us</a></div>
+          <span class="comp-src">bg-ink · rounded-lg · hover:bg-ink/90 · focus-visible ring</span>
+        </div>
+
+        <div class="comp-block">
+          <h3>Form fields — <code>ContactForm.tsx</code></h3>
+          <div class="comp-row"><input class="btn-input" placeholder="Name" /></div>
+          <span class="comp-src">border-hairline · focus:border-ink · no radius, square corners</span>
+        </div>
+
+        <div class="comp-block">
+          <h3>Feature row — <code>FeatureRow.tsx</code></h3>
+          <div class="comp-row">
+            <div class="feat-row"><span><span style="color:var(--ink-faint)">01</span> <span style="opacity:.3; margin:0 8px;">/</span> <span style="font-weight:500;">Continuous discovery</span></span><span>→</span></div>
+          </div>
+          <span class="comp-src">bg-[#F4F3F3] · hover bg-[#EAEAEA] · arrow nudges on hover</span>
+        </div>
+
+        <div class="comp-block">
+          <h3>Pillar row — <code>PillarCard.tsx</code></h3>
+          <div class="pillar-demo"><span class="n">01</span><div><div style="font-family:var(--serif); font-size:18px;">Discovery</div><div style="font-size:12.5px; color:var(--ink-muted); margin-top:4px;">Numbered, serif heading, hairline divider below.</div></div></div>
+          <span class="comp-src">font-serif text-4xl number · border-b border-hairline</span>
+        </div>
+
+        <div class="comp-block">
+          <h3>Kicker / label — <code>MetaLabel.tsx</code></h3>
+          <div class="comp-row"><span style="font-size:11px; text-transform:uppercase; letter-spacing:.2em; color:var(--ink-faint); font-weight:500;">The Platform</span></div>
+          <span class="comp-src">text-[11px] · tracking-[0.2em] · text-ink-faint</span>
+        </div>
+
+        <p style="font-size:12px;">Full source: <code>components/</code> in the repo. This list is a snapshot — when a component changes in code, this section goes stale until re-synced; it is not the source of truth, the code is.</p>
+      </section>
+
+      <footer>
+        <span>Atyantra Brand Reference — Rev. 2026-10-02</span>
+        <span>Wordmark, Palette, Type, Components from shipped code · Pictograms &amp; Imagery proposed, pending approval</span>
+      </footer>
+
+    </div>
+  </main>
+</div>

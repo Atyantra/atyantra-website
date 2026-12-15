@@ -1,0 +1,19 @@
+{
+  "v": 4,
+  "createdOnFiles": {"v": 1, "at": "2026-10-02T11:00:00Z"},
+  "title": "Atyantra PowerPoint Template",
+  "order": ["cover", "divider", "content-1col", "content-3col", "stats", "quote", "closing"],
+  "sections": {
+    "s1": {"description": "Cover — title slide", "start": "cover"},
+    "s2": {"description": "Section divider", "start": "divider"},
+    "s3": {"description": "Content — single column", "start": "content-1col"},
+    "s4": {"description": "Content — three column", "start": "content-3col"},
+    "s5": {"description": "Big-number stats", "start": "stats"},
+    "s6": {"description": "Pull quote", "start": "quote"},
+    "s7": {"description": "Closing — contact", "start": "closing"}
+  },
+  "faces": {
+    "libre-caslon-display": {"family": "Libre Caslon Display", "href": "https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&display=swap"},
+    "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"}
+  }
+}
