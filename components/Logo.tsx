@@ -1,9 +1,9 @@
-// Wordmark is the logo — "ATYANTRA", bold, wide tracking. See brand/logo/ for
-// exported PNG/SVG assets and usage guide.
-export function Logo({ className }: { className?: string }) {
+// The wordmark is the logo: "ATYANTRA", Inter 700, wide tracking.
+// See brand/logo/BRAND_GUIDE.md.
+export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`font-bold uppercase tracking-[0.3em] ${className ?? ''}`}>
+    <span className={`font-bold uppercase tracking-[0.3em] ${className}`}>
       Atyantra
     </span>
-  )
+  );
 }

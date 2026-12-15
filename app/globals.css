@@ -1,33 +1,49 @@
 @import "tailwindcss";
 
+/*
+ * Colour tokens are RGB triplets so the hero and nav can flip to white while
+ * they sit over the home-page video (see HeroVideo + .hero-over below).
+ * Text opacity floor: body text never goes below ink/70 (contrast >= 4.5:1 on
+ * the ground colour). DESIGN.md -> Color.
+ */
 :root {
-  --ground: #FBFBFA;
-  --ink: #191919;
-  --ink-muted: rgb(25 25 25 / 0.60);
-  --ink-faint: rgb(25 25 25 / 0.40);
-  --hairline: rgb(25 25 25 / 0.12);
-  --accent: #1F4B3F;
-  --panel: rgb(255 255 255 / 0.90);
+  --ink: 11 14 20;
+  --ink-fg: 232 237 243;
+  --panel: 255 255 255;
+  --ground: #e8edf3;
 }
 
 @theme inline {
+  --color-ink: rgb(var(--ink));
+  --color-inkfg: rgb(var(--ink-fg));
+  --color-panel: rgb(var(--panel));
   --color-ground: var(--ground);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-faint: var(--ink-faint);
-  --color-hairline: var(--hairline);
-  --color-accent: var(--accent);
-  --color-panel: var(--panel);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-caslon), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
+* {
+  box-sizing: border-box;
+}
 
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-  border-radius: 2px;
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--ground);
+  color: rgb(var(--ink));
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgb(11 14 20 / 0.15);
 }
 
 .skip-link {
@@ -36,27 +52,45 @@ html { scroll-behavior: smooth; }
   top: 0.75rem;
   z-index: 100;
   padding: 0.5rem 0.875rem;
-  background: var(--ink);
+  background: rgb(11 14 20);
   color: #fff;
   font-size: 0.8125rem;
   border-radius: 6px;
-  transform: translateY(-150%);
+  transform: translateY(-200%);
   transition: transform 0.15s ease;
 }
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus {
+  transform: translateY(0);
+}
 
-body {
-  background: var(--ground);
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* HeroVideo sets data-over="true" while the video is visible. */
+html[data-over="true"] .hero-over {
+  --ink: 255 255 255;
+  --ink-fg: 11 14 20;
+  --panel: 0 0 0;
+}
+
+html[data-over="true"] .hero-over :is(h1, p, span) {
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.35);
+}
+
+.nav-blur {
+  background: rgb(232 237 243 / 0.75);
+}
+
+html[data-over="true"] .nav-blur {
+  background: rgb(0 0 0 / 0.3);
+}
+
+/* Mobile sheet sits on the ground colour, so it never inherits the white hero tokens. */
+html[data-over="true"] .nav-sheet {
+  --ink: 11 14 20;
+  --ink-fg: 232 237 243;
+  --panel: 255 255 255;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+  html {
+    scroll-behavior: auto;
   }
 }

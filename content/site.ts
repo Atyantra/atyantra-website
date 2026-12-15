@@ -1,30 +1,47 @@
-// TODO: placeholder content — owner (director@atyantra.io) to supply final copy.
+// Company facts and navigation. Values marked PLACEHOLDER wait on the founder
+// (see docs/rework-2026-12.md, section 7).
 
-export interface NavLink {
-  label: string
-  href: string
-}
+export const SITE_URL = "https://atyantra.com";
 
-export const navLinks: NavLink[] = [
-  { label: 'Platform', href: '/#platform' },
-  { label: 'How It Works', href: '/#how-it-works' },
-  { label: 'Whitepaper', href: '/whitepaper' },
-  { label: 'About', href: '/about' },
-]
+export const company = {
+  // PLACEHOLDER: founder to confirm the legal entity name.
+  legalName: "Atyantra Technologies LLC",
+  // PLACEHOLDER: founder to confirm.
+  locations: "India and USA",
+  email: {
+    sales: "sales@atyantra.io",
+    security: "ciso@atyantra.io",
+  },
+};
 
-export const cta = {
-  label: 'Talk to Us',
-  href: '/contact',
-}
+export const navLinks = [
+  { label: "Products", href: "/jni" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/#about" },
+  { label: "Security", href: "/security" },
+  { label: "Contact", href: "/contact" },
+];
 
-export const site = {
-  legalName: 'Atyantra, Inc.',
-  address: '[Address — TODO]',
-  email: 'contact@atyantra.io',
-  socials: [
-    { label: 'LinkedIn', href: '#' },
-    { label: 'X', href: '#' },
-    { label: 'GitHub', href: '#' },
-  ],
-  copyright: '© 2025 Atyantra, Inc. All rights reserved.',
-}
+export const earlyAccess = { label: "Early access", href: "/contact?topic=early-smb" };
+
+export const footerLinks = [
+  { label: "jNI", href: "/jni" },
+  { label: "Services", href: "/services" },
+  { label: "Security", href: "/security" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+];
+
+/** Every public route, for the sitemap. */
+export const routes = [
+  "/",
+  "/jni",
+  "/jni/small-business",
+  "/jni/enterprise",
+  "/services",
+  "/security",
+  "/contact",
+  "/privacy",
+  "/terms",
+];

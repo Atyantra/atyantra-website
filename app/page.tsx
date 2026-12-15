@@ -1,129 +1,127 @@
-import type { JSX } from 'react'
-import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
-import { TopologyHero } from '@/components/TopologyHero'
-import { SectionHeading } from '@/components/SectionHeading'
-import { PillarCard } from '@/components/PillarCard'
-import { MetaLabel } from '@/components/MetaLabel'
-import { CtaButton } from '@/components/CtaButton'
-import { FeatureRow } from '@/components/FeatureRow'
-import { hero, problem, problemRows, gap, platform, whitepaperTeaser, homeCta } from '@/content/home'
-import { pillars } from '@/content/pillars'
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/meta";
+import Link from "next/link";
+import { HeroVideo } from "@/components/HeroVideo";
+import { Reveal } from "@/components/Reveal";
+import { CtaBand, NumberedList, PathCard, Section } from "@/components/sections";
+import { company } from "@/content/site";
+import { BODY, BTN_PRIMARY, BTN_SECONDARY, CHIP, CONTAINER, H1, SUB } from "@/lib/ui";
 
-export const metadata: Metadata = {
-  title: 'Atyantra — Remove the ceiling on network operations',
+export const metadata: Metadata = pageMetadata({
+  title: "Atyantra · Network troubleshooting AI and network consulting",
   description:
-    'AutoNaaS is an AI-native NOC engineering platform — an autonomous operations layer that discovers, diagnoses, and prepares network changes end-to-end across the ITIL lifecycle.',
-}
+    "Atyantra builds technology products. Our first is jNI, a network troubleshooting AI that finds why a network is broken and shows the evidence.",
+  path: "/",
+  absoluteTitle: true,
+});
 
-export default function Home(): JSX.Element {
+const principles = [
+  {
+    title: "Evidence before claims",
+    body: "Nothing is stated without its proof beside it. Every finding shows where it came from and how old it is.",
+  },
+  {
+    title: "Read-only by default",
+    body: "jNI looks at a network. In version 1 it never changes a device. People stay in charge of every change.",
+  },
+  {
+    title: "Your data stays in your control",
+    body: "Only what a step needs leaves your site, with identifying values replaced, over an outbound-only signed connection.",
+  },
+  {
+    title: "Honest about what we do not know",
+    body: "“Cause not determined yet” is a valid answer. We would rather say that than guess.",
+  },
+];
+
+export default function Home() {
   return (
-    <div className="min-h-screen overflow-x-hidden">
-      <section className="relative flex h-screen flex-col items-center overflow-hidden">
-        <TopologyHero />
-        <div className="z-10 flex w-full flex-col items-center px-4 pt-24 text-center sm:px-6 sm:pt-28 md:pt-32">
-          <h1 className="max-w-full text-balance font-serif text-[1.9rem] font-normal leading-[1.1] tracking-tighter text-ink sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl">
-            {hero.h1Lines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </h1>
-          <p className="mt-5 max-w-md text-pretty text-sm leading-relaxed text-ink-muted sm:mt-6 md:mt-8 md:text-base">
-            {hero.sub}
-          </p>
-          <CtaButton href={hero.cta.href} size="hero" className="mt-6 sm:mt-8 md:mt-10">
-            {hero.cta.label}
-          </CtaButton>
-        </div>
-
-        <div className="z-10 mt-auto w-full max-w-5xl px-4 sm:px-6">
-          <div className="border border-b-0 border-hairline bg-panel px-5 pb-0 pt-8 shadow-sm backdrop-blur-sm sm:px-8 sm:pt-12 md:px-12 md:pt-16">
-            <div className="grid gap-6 sm:gap-8 md:grid-cols-2 md:gap-16">
-              <div>
-                <MetaLabel>{problem.kicker}</MetaLabel>
-                <h2 className="mt-3 font-serif text-2xl font-normal leading-tight tracking-tight sm:text-3xl md:text-4xl">
-                  {problem.headingLines.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </h2>
-              </div>
-              <p className="flex items-end text-sm leading-relaxed text-ink-muted md:text-[15px]">
-                {problem.body}
-              </p>
-            </div>
-            <div className="mt-6 h-px w-full bg-hairline sm:mt-8 md:mt-10" />
-            <div className="grid gap-2 py-6 sm:grid-cols-3 sm:gap-3">
-              {problemRows.map((r) => (
-                <FeatureRow key={r.n} {...r} />
-              ))}
-            </div>
-          </div>
+    <>
+      <HeroVideo />
+      {/* Content sits above the fixed video layer (z-1). */}
+      <div className="relative z-[2]">
+      <section className="hero-over flex min-h-[100svh] flex-col justify-center pt-24 sm:pt-28">
+        <div className={`${CONTAINER} pb-16`}>
+          <Reveal delay={150} className="mb-5 inline-block">
+            <span className={CHIP}>Atyantra</span>
+          </Reveal>
+          <Reveal delay={280}>
+            <h1 className={`max-w-5xl text-ink ${H1}`}>
+              We build technology products. Our first is jNI.
+            </h1>
+          </Reveal>
+          <Reveal delay={380} className="mt-6 max-w-[60ch]">
+            <p className={`text-ink/85 ${SUB}`}>
+              jNI finds why a network is broken and shows the evidence. It checks the network
+              without changing anything, works out the root cause, and explains it in plain words.
+            </p>
+          </Reveal>
+          <Reveal delay={480} className="mt-8 flex flex-wrap gap-3">
+            <Link href="/jni" className={BTN_PRIMARY}>
+              See jNI
+            </Link>
+            <Link href="/contact" className={BTN_SECONDARY}>
+              Talk to us
+            </Link>
+          </Reveal>
         </div>
       </section>
 
-      <section id="the-gap" className="scroll-mt-24 px-6 py-24 sm:px-10 md:px-14 md:py-36">
-        <blockquote className="max-w-4xl font-serif text-3xl font-normal leading-tight tracking-tight sm:text-4xl md:text-5xl">
-          {gap.quote}
-        </blockquote>
-        <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-ink-muted">{gap.body}</p>
-      </section>
-
-      <section
-        id="platform"
-        className="scroll-mt-24 border-t border-hairline px-6 py-24 sm:px-10 md:px-14 md:py-36"
+      <Section
+        id="products"
+        label="What we do"
+        title="One product, and the network experience behind it."
       >
-        <div className="grid gap-6 md:grid-cols-2 md:gap-16">
-          <SectionHeading kicker={platform.kicker} lines={platform.headingLines} />
-          <p className="flex items-start text-[15px] leading-relaxed text-ink-muted">{platform.body}</p>
-        </div>
-      </section>
-
-      <section
-        id="how-it-works"
-        className="scroll-mt-24 border-t border-hairline px-6 py-24 sm:px-10 md:px-14 md:py-36"
-      >
-        <h2 className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-faint">
-          How it works
-        </h2>
-        <div className="mt-8">
-          {pillars.map((p, i) => (
-            <PillarCard
-              key={p.id}
-              n={p.n}
-              id={p.id}
-              name={p.name}
-              body={p.body}
-              last={i === pillars.length - 1}
+        <div className="grid max-w-5xl gap-5 md:grid-cols-2">
+          <Reveal delay={100} className="h-full">
+            <PathCard
+              dark
+              label="Product · pre-launch"
+              title="jNI"
+              body="A network troubleshooting AI. Describe the problem; jNI runs read-only checks, finds the root cause, and labels every finding as fact, inference or unknown."
+              href="/jni"
+              cta="See jNI"
             />
-          ))}
+          </Reveal>
+          <Reveal delay={200} className="h-full">
+            <PathCard
+              label="Services"
+              title="Network consulting"
+              body="Advice for organisations on designing, running and fixing commercial networks."
+              href="/services"
+              cta="See services"
+            />
+          </Reveal>
         </div>
-      </section>
+      </Section>
 
-      <section
-        id="whitepaper-teaser"
-        className="scroll-mt-24 border-t border-hairline px-6 py-16 sm:px-10 md:px-14"
+      <Section
+        id="principles"
+        label="How we build"
+        title="Trust is the product."
+        lede="Four rules we hold ourselves to, in the product and in this site."
       >
-        <Link href={whitepaperTeaser.href} className="group flex items-center justify-between">
-          <span>
-            <MetaLabel>{whitepaperTeaser.kicker}</MetaLabel>
-            <span className="mt-2 block font-serif text-xl tracking-tight md:text-2xl">
-              {whitepaperTeaser.title} — {whitepaperTeaser.state}
-            </span>
-          </span>
-          <ArrowRight className="h-5 w-5 text-gray-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-gray-700" />
-        </Link>
-      </section>
+        <NumberedList items={principles} />
+      </Section>
 
-      <section className="border-t border-hairline px-6 py-24 text-center sm:px-10 md:px-14 md:py-32">
-        <p className="font-serif text-3xl tracking-tight md:text-4xl">{homeCta.line}</p>
-        <CtaButton href={homeCta.cta.href} size="hero" className="mt-8">
-          {homeCta.cta.label}
-        </CtaButton>
-      </section>
-    </div>
-  )
+      <Section id="about" label="About" title="About Atyantra.">
+        <Reveal delay={150} className="max-w-[62ch]">
+          {/* PLACEHOLDER: founder to confirm company facts. */}
+          <p className={`text-ink/80 ${BODY}`}>
+            Atyantra is a technology company working in {company.locations}. We build products
+            for the people who keep networks running, starting with jNI, and we advise
+            organisations on their commercial networks.
+          </p>
+        </Reveal>
+      </Section>
+
+      <CtaBand
+        title="Want to try jNI before it launches?"
+        lede="Join early access and we will write to you when the first version opens."
+        primary={{ label: "Join early access", href: "/contact?topic=early-smb" }}
+        secondary={{ label: "Talk to us", href: "/contact" }}
+      />
+      </div>
+    </>
+  );
 }

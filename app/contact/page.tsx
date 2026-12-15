@@ -1,33 +1,33 @@
-import type { Metadata } from 'next'
-import { MetaLabel } from '@/components/MetaLabel'
-import { ContactForm } from '@/components/ContactForm'
-import { contact } from '@/content/contact'
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/meta";
+import { Suspense } from "react";
+import { GuidedContact } from "@/components/GuidedContact";
+import { CHIP, CONTAINER } from "@/lib/ui";
 
-export const metadata: Metadata = {
-  title: 'Talk to Us — Atyantra',
-  description: 'Talk to the Atyantra team about your network estate and how AutoNaaS fits your operations.',
-}
+const description =
+  "Join jNI early access, talk to us about an enterprise pilot or network consulting. A few clicks and your email.";
 
-export default function Contact() {
+export const metadata: Metadata = pageMetadata({ title: "Contact", description, path: "/contact" });
+
+export default function ContactPage() {
   return (
-    <section className="px-6 pb-24 pt-40 sm:px-10 md:px-14">
-      <div className="grid gap-16 md:grid-cols-2">
-        <div>
-          <MetaLabel>{contact.kicker}</MetaLabel>
-          <h1 className="mt-4 font-serif text-4xl font-normal leading-[1.1] tracking-tighter md:text-5xl">
-            Talk to us about your estate.
-          </h1>
-          <a
-            href={`mailto:${contact.email}`}
-            className="mt-8 inline-block text-sm text-ink transition-colors duration-200 hover:text-accent"
-          >
-            {contact.email}
-          </a>
-          <p className="mt-2 text-sm text-ink-muted">{contact.address}</p>
-          <p className="mt-2 text-sm text-ink-muted">{contact.responseTime}</p>
-        </div>
-        <ContactForm to={contact.email} />
+    <section className="min-h-[90svh] pt-36 pb-24 md:pt-44">
+      <div className={CONTAINER}>
+        <span className={`${CHIP} mb-10`}>Contact</span>
+        <Suspense
+          fallback={
+            <p className="max-w-[62ch] text-ink/80">
+              Loading… You can also email{" "}
+              <a className="underline" href="mailto:sales@atyantra.io">
+                sales@atyantra.io
+              </a>
+              .
+            </p>
+          }
+        >
+          <GuidedContact />
+        </Suspense>
       </div>
     </section>
-  )
+  );
 }
