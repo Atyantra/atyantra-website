@@ -3,7 +3,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { ContourField } from "@/components/ContourField";
 import { SITE_URL } from "@/content/site";
 
 const inter = Inter({
@@ -41,7 +40,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <ContourField />
         <div className="relative z-10">
           <Nav />
           <main id="main">{children}</main>

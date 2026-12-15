@@ -5,7 +5,7 @@ pre-launch, diagnose-only). Also network consulting. Fresh repo, not part of the
 
 **Rework of 2026-12:** read [docs/rework-2026-12.md](docs/rework-2026-12.md) first — decisions,
 claims rules (enforced by `test/claims.test.ts`) and open founder items. The site is the Next.js
-app at the repo root; it carries over the light blue-white / video / contour look of `landing/`.
+app at the repo root; it carries over the light blue-white and video-hero look of `landing/`.
 `landing/` is retired and kept only for reference until the new site ships.
 
 ## Read before building
@@ -16,8 +16,9 @@ app at the repo root; it carries over the light blue-white / video / contour loo
 ## Stack (default — confirm before deviating)
 Next.js (latest, breaking changes vs training data — check `node_modules/next/dist/docs/` before writing framework code), TypeScript, Tailwind.
 
-**Look:** the owner-approved light blue-white scheme with a city video hero fading into a contour
-field (originally built in `landing/`, now in `components/HeroVideo.tsx` + `ContourField.tsx`,
+**Look:** the owner-approved light blue-white scheme with a city video hero fading to the plain
+ground (originally built in `landing/`, now in `components/HeroVideo.tsx`; the animated contour
+background was removed at the owner's request 2026-12-15,
 tokens in `lib/ui.ts` + `app/globals.css`). Do not "correct" it toward a dark theme or network-graph
 visuals. See [DESIGN.md](DESIGN.md) → "Deviations" and "Verification".
 
