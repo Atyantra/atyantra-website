@@ -1,16 +1,20 @@
 @import "tailwindcss";
 
 /*
- * Colour tokens are RGB triplets so the hero and nav can flip to white while
- * they sit over the home-page video (see HeroVideo + .hero-over below).
- * Text opacity floor: body text never goes below ink/70 (contrast >= 4.5:1 on
- * the ground colour). DESIGN.md -> Color.
+ * Colour tokens are RGB triplets so components can use them with alpha
+ * (rgb(var(--ink) / 0.5)). Text opacity floor: body text never goes below
+ * ink/70 (contrast >= 4.5:1 on the ground colour). DESIGN.md -> Colour.
  */
 :root {
   --ink: 11 14 20;
   --ink-fg: 232 237 243;
   --panel: 255 255 255;
   --ground: #e8edf3;
+  --accent: 47 107 255;
+  /* Motion curves (emil-design-eng): strong ease-out for entering UI,
+     ease-in-out for things moving on screen. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme inline {
@@ -18,8 +22,10 @@
   --color-inkfg: rgb(var(--ink-fg));
   --color-panel: rgb(var(--panel));
   --color-ground: var(--ground);
+  --color-accent: rgb(var(--accent));
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 * {
@@ -33,11 +39,14 @@ html {
 html,
 body {
   margin: 0;
-  background: var(--ground);
   color: rgb(var(--ink));
 }
 
+/* Dot grid in the page margins; the framed content column covers it. */
 body {
+  background-color: var(--ground);
+  background-image: radial-gradient(rgb(11 14 20 / 0.13) 1px, transparent 1.2px);
+  background-size: 18px 18px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -63,34 +72,71 @@ body {
   transform: translateY(0);
 }
 
-/* HeroVideo sets data-over="true" while the video is visible. */
-html[data-over="true"] .hero-over {
-  --ink: 255 255 255;
-  --ink-fg: 11 14 20;
-  --panel: 0 0 0;
+/*
+ * Hairline section rule with small square markers at both ends, sitting on
+ * the frame's side borders (the Cloudflare reference).
+ */
+.rule {
+  position: relative;
+  border-top: 1px solid rgb(11 14 20 / 0.1);
+}
+.rule::before,
+.rule::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgb(11 14 20 / 0.22);
+  background: var(--ground);
+}
+.rule::before {
+  left: -4px;
+}
+.rule::after {
+  right: -4px;
+}
+/* When the frame reaches the screen edge the markers would overhang it. */
+@media (max-width: 1295px) {
+  .rule::before,
+  .rule::after {
+    display: none;
+  }
 }
 
-html[data-over="true"] .hero-over :is(h1, p, span) {
-  text-shadow: 0 1px 14px rgb(0 0 0 / 0.35);
+/* Dropdown panels: scale from the trigger, fast ease-out, exit faster. */
+.menu-panel {
+  transform-origin: top center;
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 140ms var(--ease-out),
+    visibility 0s linear 140ms;
+}
+.menu-panel[data-open="true"] {
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    visibility 0s;
 }
 
-.nav-blur {
-  background: rgb(232 237 243 / 0.75);
-}
-
-html[data-over="true"] .nav-blur {
-  background: rgb(0 0 0 / 0.3);
-}
-
-/* Mobile sheet sits on the ground colour, so it never inherits the white hero tokens. */
-html[data-over="true"] .nav-sheet {
-  --ink: 11 14 20;
-  --ink-fg: 232 237 243;
-  --panel: 255 255 255;
+@keyframes wire-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .menu-panel,
+  .menu-panel[data-open="true"] {
+    transform: none !important;
+  }
+}
+
+/* Darkens the home hero video so white text keeps contrast. */
+.hero-shade {
+  background: radial-gradient(120% 80% at 50% 0%, rgb(11 14 20 / 0.35), rgb(11 14 20 / 0.75));
 }

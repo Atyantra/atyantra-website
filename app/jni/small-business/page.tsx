@@ -1,13 +1,34 @@
 import type { Metadata } from "next";
+import { HelpCircle, NotebookPen, RotateCcw } from "lucide-react";
 import { pageMetadata } from "@/lib/meta";
 import { Reveal } from "@/components/Reveal";
-import { CtaBand, NumberedList, PageHero, Section, StatusNote } from "@/components/sections";
-import { BODY, H3 } from "@/lib/ui";
+import { MiniReport } from "@/components/jni";
+import { Cells, CtaBand, NumberedList, PageHero, Section, StatusNote, Tile } from "@/components/sections";
+import { BODY } from "@/lib/ui";
 
 const description =
   "jNI for small and medium offices: diagnoses internet, DNS, DHCP, Wi-Fi and printer problems, explains the cause in plain English, and gives numbered steps.";
 
 export const metadata: Metadata = pageMetadata({ title: "jNI for small and medium business", description, path: "/jni/small-business" });
+
+// The customer's problem, in their words. No numbers or outcome claims.
+const problems = [
+  {
+    icon: HelpCircle,
+    title: "No network person on staff",
+    body: "When the internet stops, the owner or office manager is left guessing, or waiting for an outside technician to arrive.",
+  },
+  {
+    icon: RotateCcw,
+    title: "Restart and hope",
+    body: "The usual fix is to restart the router and see. Sometimes it works. Nobody learns why it broke, so it breaks again.",
+  },
+  {
+    icon: NotebookPen,
+    title: "No record of what happened",
+    body: "Each outage starts from zero. There is nothing written down to hand the next person who has to look at it.",
+  },
+];
 
 const audience = [
   "Office owners",
@@ -43,26 +64,43 @@ export default function SmallBusinessPage() {
         title="Why is the internet down? Get an answer in plain English."
         lede="jNI checks your office network without changing anything, finds the most likely cause, and tells you what to do next."
         primary={{ label: "Join early access", href: "/contact?topic=early-smb" }}
-        secondary={{ label: "How jNI works", href: "/jni#how-it-works" }}
+        secondary={{ label: "How jNI works", href: "/jni/how-it-works" }}
       />
 
+      <Section
+        id="problem"
+        label="The problem"
+        title="Small offices run on networks nobody is watching."
+        lede="The network is critical to the business, but there is rarely anyone whose job it is to understand it."
+      >
+        <Cells items={problems} />
+      </Section>
+
+      <Section id="what" label="What jNI does" title="The answer, the evidence, the steps.">
+        <div className="grid items-stretch gap-4 lg:grid-cols-[1fr_1.1fr]">
+          <Reveal>
+            <Tile
+              dark
+              lead="An answer you can act on."
+              body="What jNI checked, what it found, and what to do next, in one report."
+            >
+              <MiniReport />
+            </Tile>
+          </Reveal>
+          <NumberedList items={does} cols={1} />
+        </div>
+      </Section>
+
       <Section id="for" label="Who it is for" title="Offices up to about 500 devices.">
-        <Reveal delay={150}>
+        <Reveal>
           <ul className="flex max-w-4xl flex-wrap gap-3">
             {audience.map((a) => (
-              <li
-                key={a}
-                className={`rounded-full border border-ink/20 bg-white/55 px-4 py-2 text-ink backdrop-blur-md ${BODY}`}
-              >
+              <li key={a} className={`rounded-full border border-ink/10 bg-white/80 px-4 py-2 text-ink ${BODY}`}>
                 {a}
               </li>
             ))}
           </ul>
         </Reveal>
-      </Section>
-
-      <Section id="what" label="What it does" title="The answer, the evidence, the steps.">
-        <NumberedList items={does} />
       </Section>
 
       <Section
@@ -71,23 +109,16 @@ export default function SmallBusinessPage() {
         title="The map of your network stays on your laptop."
         lede="jNI for small offices is planned as a Windows app. Your network map is kept on that laptop, and only the facts a check needs are sent to Atyantra, with identifying values replaced."
       >
-        <Reveal delay={150} className="grid max-w-4xl gap-6 sm:grid-cols-2">
-          <div className="rounded-2xl border border-ink/15 bg-white/55 p-6 backdrop-blur-md">
-            <h3 className={`text-ink ${H3}`}>A log of what was sent</h3>
-            <p className={`mt-2 text-ink/75 ${BODY}`}>
-              The app will show you everything it sent to Atyantra, so you can check for yourself.
-            </p>
-            <div className="mt-4">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Reveal>
+            <Tile lead="A log of what was sent." body="The app will show you everything it sent to Atyantra, so you can check for yourself.">
               <StatusNote>Planned for the desktop app</StatusNote>
-            </div>
-          </div>
-          <div className="rounded-2xl border border-ink/15 bg-white/55 p-6 backdrop-blur-md">
-            <h3 className={`text-ink ${H3}`}>Read-only</h3>
-            <p className={`mt-2 text-ink/75 ${BODY}`}>
-              jNI looks at your router, switches and access points. It does not change them.
-            </p>
-          </div>
-        </Reveal>
+            </Tile>
+          </Reveal>
+          <Reveal delay={60}>
+            <Tile lead="Read-only." body="jNI looks at your router, switches and access points. It does not change them." />
+          </Reveal>
+        </div>
       </Section>
 
       <CtaBand
@@ -98,3 +129,4 @@ export default function SmallBusinessPage() {
     </>
   );
 }
+

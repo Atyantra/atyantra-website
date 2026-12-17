@@ -19,7 +19,6 @@ const nextConfig: NextConfig = {
       { source: "/contact/security", destination: "/security#report", permanent: true },
       { source: "/trust", destination: "/security", permanent: true },
       { source: "/whitepaper", destination: "/jni", permanent: true },
-      { source: "/about", destination: "/#about", permanent: true },
     ];
   },
 };

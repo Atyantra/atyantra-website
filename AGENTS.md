@@ -16,9 +16,10 @@ app at the repo root; it carries over the light blue-white and video-hero look o
 ## Stack (default — confirm before deviating)
 Next.js (latest, breaking changes vs training data — check `node_modules/next/dist/docs/` before writing framework code), TypeScript, Tailwind.
 
-**Look:** the owner-approved light blue-white scheme with a city video hero fading to the plain
-ground (originally built in `landing/`, now in `components/HeroVideo.tsx`; the animated contour
-background was removed at the owner's request 2026-12-15,
+**Look:** the owner-approved light blue-white scheme, refreshed 2026-12-17 after cloudflare.com and
+flighty.com: framed column, city video inside a rounded home hero panel (`components/HeroVideo.tsx`),
+bento tiles, grouped nav, a wireframe switch on /jni (see DESIGN.md → Deviations 7–11; the animated
+contour background was removed at the owner’s request 2026-12-15,
 tokens in `lib/ui.ts` + `app/globals.css`). Do not "correct" it toward a dark theme or network-graph
 visuals. See [DESIGN.md](DESIGN.md) → "Deviations" and "Verification".
 

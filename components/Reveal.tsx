@@ -35,12 +35,12 @@ export function Reveal({
     return () => observer.disconnect();
   }, []);
 
-  const state = visible ? "translate-y-0 opacity-100" : "translate-y-[28px] opacity-0";
+  const state = visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0";
 
   return (
     <Tag
       ref={ref}
-      className={`transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${state} ${className}`}
+      className={`transition-[opacity,transform] duration-[600ms] ease-[var(--ease-out)] motion-reduce:translate-y-0 motion-reduce:transition-[opacity] ${state} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { SITE_URL } from "@/content/site";
+import { FRAME } from "@/lib/ui";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -40,10 +41,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <div className="relative z-10">
-          <Nav />
-          <main id="main">{children}</main>
-        </div>
+        <Nav />
+        <main id="main" className={FRAME}>
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

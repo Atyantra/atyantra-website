@@ -1,119 +1,229 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { navLinks, earlyAccess } from "@/content/site";
-import { CONTAINER, CTA_TEXT, FOCUS } from "@/lib/ui";
+import { BrandText } from "./BrandText";
+import { nav, earlyAccess, type NavGroup } from "@/content/site";
+import { BTN_PRIMARY, CTA_TEXT, FOCUS, LABEL } from "@/lib/ui";
 
 function isActive(pathname: string, href: string) {
-  if (href.includes("#")) return false;
-  return pathname === href || pathname.startsWith(`${href}/`);
+  return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 }
+
+function groupActive(pathname: string, g: NavGroup) {
+  if (g.href) return isActive(pathname, g.href);
+  return Boolean(g.items?.some((i) => pathname === i.href));
+}
+
+const canHover = () =>
+  typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 export function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [sheet, setSheet] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [lastPath, setLastPath] = useState(pathname);
+  const closeTimer = useRef<number | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+
+  // Close menus when the route changes (state adjusted during render, not in an effect).
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpenMenu(null);
+    setSheet(false);
+  }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!openMenu && !sheet) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      if (openMenu) {
+        document.getElementById(`trigger-${openMenu}`)?.focus();
+        setOpenMenu(null);
+      }
+      setSheet(false);
+    };
+    const onDown = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenMenu(null);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [openMenu, sheet]);
+
+  const cancelClose = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+  };
+  const hoverOpen = (label: string) => {
+    if (!canHover()) return;
+    cancelClose();
+    setOpenMenu(label);
+  };
+  const hoverClose = () => {
+    if (!canHover()) return;
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => setOpenMenu(null), 120);
+  };
+
+  const pill = scrolled || sheet;
 
   return (
-    <header
-      className={`hero-over fixed inset-x-0 top-0 z-50 border-b border-ink/15 transition-colors duration-300 ${
-        scrolled || open ? "nav-blur backdrop-blur-md" : "bg-transparent"
-      }`}
-    >
-      <nav aria-label="Main" className={`${CONTAINER} flex items-center justify-between py-4`}>
-        <Link href="/" className={`text-ink ${FOCUS}`} onClick={() => setOpen(false)}>
-          <Logo className="text-base sm:text-lg" />
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
+      <nav
+        ref={navRef}
+        aria-label="Main"
+        className={`mx-auto flex max-w-[1280px] items-center justify-between rounded-full border py-2 pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-200 ease-[var(--ease-out)] sm:pl-6 ${
+          pill
+            ? "border-ink/10 bg-white/80 shadow-[0_8px_30px_rgb(11_14_20/0.08)] backdrop-blur-xl"
+            : "border-transparent bg-transparent"
+        }`}
+      >
+        <Link href="/" className={`text-ink ${FOCUS}`}>
+          <Logo className="text-[15px] sm:text-base" />
           <span className="sr-only"> home</span>
         </Link>
 
-        <ul className="hidden items-center gap-8 lg:flex xl:gap-10">
-          {navLinks.map((link) => {
-            const active = isActive(pathname, link.href);
+        <ul className="hidden items-center gap-1 lg:flex">
+          {nav.map((g) => {
+            const active = groupActive(pathname, g);
+            const base = `flex items-center gap-1 rounded-full px-3.5 py-2 text-ink/80 transition-colors duration-150 hover:text-ink ${CTA_TEXT} ${FOCUS} ${
+              active ? "text-ink" : ""
+            }`;
+            if (g.href) {
+              return (
+                <li key={g.label}>
+                  <Link href={g.href} aria-current={active ? "page" : undefined} className={base}>
+                    {g.label}
+                  </Link>
+                </li>
+              );
+            }
+            const open = openMenu === g.label;
+            const id = `menu-${g.label}`;
             return (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`relative text-ink/85 transition-colors duration-300 hover:text-ink ${CTA_TEXT} ${FOCUS} ${
-                    active ? "text-ink" : ""
-                  }`}
+              <li
+                key={g.label}
+                className="relative"
+                onPointerEnter={() => hoverOpen(g.label)}
+                onPointerLeave={hoverClose}
+              >
+                <button
+                  id={`trigger-${g.label}`}
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={id}
+                  onClick={() => setOpenMenu(open ? null : g.label)}
+                  className={base}
                 >
-                  {link.label}
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 gap-[3px]"
-                    >
-                      <i className="h-[3px] w-[3px] rounded-full bg-ink" />
-                      <i className="h-[3px] w-[3px] rounded-full bg-ink" />
-                      <i className="h-[3px] w-[3px] rounded-full bg-ink" />
-                    </span>
-                  )}
-                </Link>
+                  {g.label}
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className={`transition-transform duration-200 ease-[var(--ease-out)] ${open ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {/* pt-3 bridges the gap so the pointer can travel into the panel. */}
+                <div className="absolute left-1/2 top-full -translate-x-1/2 pt-3">
+                  <div
+                    id={id}
+                    data-open={open}
+                    className={`menu-panel w-[340px] rounded-3xl border border-ink/10 bg-white p-2 shadow-[0_20px_50px_rgb(11_14_20/0.14)] ${
+                      open ? "visible scale-100 opacity-100" : "invisible scale-[0.97] opacity-0"
+                    }`}
+                  >
+                    <ul>
+                      {g.items?.map((i) => (
+                        <li key={i.href}>
+                          <Link
+                            href={i.href}
+                            aria-current={pathname === i.href ? "page" : undefined}
+                            className={`block rounded-2xl px-4 py-3 transition-colors duration-150 hover:bg-ground ${FOCUS}`}
+                          >
+                            <span className="block text-[15px] font-medium text-ink">
+                              <BrandText text={i.label} />
+                            </span>
+                            {i.note && (
+                              <span className="mt-0.5 block text-[13px] text-ink/65">
+                                <BrandText text={i.note} />
+                              </span>
+                            )}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </li>
             );
           })}
         </ul>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href={earlyAccess.href}
-            className={`rounded-md border border-ink/20 bg-ink/10 px-4 py-2 text-ink backdrop-blur-md transition-colors duration-300 hover:bg-ink/15 sm:px-5 ${CTA_TEXT} ${FOCUS}`}
-          >
+        <div className="flex items-center gap-2">
+          <Link href={earlyAccess.href} className={`${BTN_PRIMARY} !px-4 !py-2`}>
             {earlyAccess.label}
           </Link>
           <button
             type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
+            aria-label={sheet ? "Close menu" : "Open menu"}
+            aria-expanded={sheet}
             aria-controls="mobile-menu"
-            onClick={() => setOpen((v) => !v)}
-            className={`rounded-full border border-ink/20 bg-ink/10 p-2 text-ink backdrop-blur-md transition-colors duration-300 hover:bg-ink/15 lg:hidden ${FOCUS}`}
+            onClick={() => setSheet((v) => !v)}
+            className={`rounded-full border border-ink/15 bg-white/70 p-2 text-ink transition-transform duration-150 active:scale-[0.97] lg:hidden ${FOCUS}`}
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            {sheet ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </nav>
 
-      {open && (
+      {sheet && (
         <div
           id="mobile-menu"
-          className="nav-sheet absolute left-4 right-4 top-full mt-2 rounded-[28px] border border-ink/15 bg-ground p-6 shadow-[0_20px_60px_rgba(0,0,0,0.25)] lg:hidden"
+          className="mx-auto mt-2 max-h-[calc(100svh-90px)] max-w-[1280px] overflow-y-auto rounded-[28px] border border-ink/10 bg-white p-5 shadow-[0_20px_60px_rgb(11_14_20/0.18)] lg:hidden"
         >
-          <ul className="flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <li key={link.href}>
+          {nav.map((g) => (
+            <div key={g.label} className="border-b border-ink/10 py-3 last:border-0">
+              {g.href ? (
                 <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={isActive(pathname, link.href) ? "page" : undefined}
-                  className={`block rounded-full px-3 py-3 text-ink transition-colors duration-300 hover:bg-ink/10 ${CTA_TEXT} ${FOCUS}`}
+                  href={g.href}
+                  aria-current={isActive(pathname, g.href) ? "page" : undefined}
+                  className={`block rounded-2xl px-3 py-2 text-[17px] font-medium text-ink ${FOCUS}`}
                 >
-                  {link.label}
+                  {g.label}
                 </Link>
-              </li>
-            ))}
-          </ul>
+              ) : (
+                <>
+                  <p className={`px-3 pb-1 text-ink/60 ${LABEL}`}>{g.label}</p>
+                  <ul>
+                    {g.items?.map((i) => (
+                      <li key={i.href}>
+                        <Link
+                          href={i.href}
+                          aria-current={pathname === i.href ? "page" : undefined}
+                          className={`block rounded-2xl px-3 py-2 text-[17px] font-medium text-ink active:bg-ground ${FOCUS}`}
+                        >
+                          <BrandText text={i.label} />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          ))}
         </div>
       )}
     </header>

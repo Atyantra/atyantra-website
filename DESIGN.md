@@ -112,6 +112,22 @@ External: Google Fonts (Inter), one CloudFront MP4 (hero video). Icons: `lucide-
 6. **Content** — TruVigil copy, `@atyantra.tech` emails and the WV / Bengaluru addresses come from the
    owner's HTML and are used as written. No stats row, trust pill or avatars.
 
+### Refresh of 2026-12-17 (owner-directed; references cloudflare.com and flighty.com)
+
+7. **Framed column** — content sits in a 1280px column with hairline sides on a dot-grid margin;
+   sections are split by hairline rules with small square end markers (`.rule`, hidden below 1295px).
+8. **Hero panel** — the home hero is a rounded dark panel holding the city video (no longer a fixed
+   full-screen layer, no white-nav-over-video state). Inner pages use a plain hero; `/jni` adds a
+   rotating wireframe of a network switch (Canvas UI WireframeObject, `components/Wireframe.tsx`,
+   source `public/models/switch.svg`). This is a device, not a network graph.
+9. **Bento tiles and cells** — rounded-28px tiles with a bold lead sentence running into quieter
+   text (Flighty), and hairline-divided icon cells (Cloudflare). Headings are Inter 500 at -0.035em
+   to -0.04em. One accent colour, blue `--accent`, for nodes, numerals and status dots only.
+10. **Navigation** — grouped dropdowns (Products, Solutions, Services, Company) with an Early access
+    button; becomes a floating pill once the page scrolls.
+11. **Motion** — emil-design-eng rules: ease-out curve `--ease-out`, exact transition properties,
+    press scale 0.97, hover effects only on hover-capable pointers, menus 140–180ms from the trigger.
+
 ## Verification (2026-09-19)
 
 Checked in a browser at 1440, 768 and 390px, plus `prefers-reduced-motion`:
