@@ -114,8 +114,8 @@ External: Google Fonts (Inter), one CloudFront MP4 (hero video). Icons: `lucide-
 
 ### Refresh of 2026-12-17 (owner-directed; references cloudflare.com and flighty.com)
 
-7. **Framed column** — content sits in a 1280px column with hairline sides on a dot-grid margin;
-   sections are split by hairline rules with small square end markers (`.rule`, hidden below 1295px).
+7. **Full width** — owner asked for the whole page width (2026-12-17): no framed column or dot-grid
+   margin. Content runs to 1840px with normal gutters; sections are split by hairline rules (`.rule`).
 8. **Hero panel** — the home hero is a rounded dark panel holding the city video (no longer a fixed
    full-screen layer, no white-nav-over-video state). Inner pages use a plain hero; `/jni` adds a
    rotating wireframe of a network switch (Canvas UI WireframeObject, `components/Wireframe.tsx`,

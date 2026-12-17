@@ -4,10 +4,10 @@
 // Motion follows emil-design-eng: exact properties, ease-out, press scale 0.97,
 // hover effects only on devices that can hover.
 
-/** The framed content column (Cloudflare reference): hairline sides, ground fill. */
-export const FRAME = "mx-auto w-full max-w-[1280px] border-x border-ink/10 bg-ground";
+/** Full-width page surface (owner asked for the whole width, 2026-12-17). */
+export const FRAME = "w-full bg-ground";
 
-export const CONTAINER = "mx-auto w-full max-w-[1180px] px-5 sm:px-8 md:px-12";
+export const CONTAINER = "mx-auto w-full max-w-[1840px] px-5 sm:px-8 md:px-12 xl:px-16 2xl:px-20";
 
 export const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink";

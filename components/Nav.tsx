@@ -26,6 +26,12 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [sheet, setSheet] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  // Moving from one open menu to another swaps instantly, with no fade (emil-design-eng).
+  const [switching, setSwitching] = useState(false);
+  const openTo = (label: string | null) => {
+    setSwitching(label !== null && openMenu !== null && label !== openMenu);
+    setOpenMenu(label);
+  };
   const [lastPath, setLastPath] = useState(pathname);
   const closeTimer = useRef<number | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
@@ -33,7 +39,7 @@ export function Nav() {
   // Close menus when the route changes (state adjusted during render, not in an effect).
   if (pathname !== lastPath) {
     setLastPath(pathname);
-    setOpenMenu(null);
+    { setSwitching(false); setOpenMenu(null); }
     setSheet(false);
   }
 
@@ -50,12 +56,12 @@ export function Nav() {
       if (e.key !== "Escape") return;
       if (openMenu) {
         document.getElementById(`trigger-${openMenu}`)?.focus();
-        setOpenMenu(null);
+        { setSwitching(false); setOpenMenu(null); }
       }
       setSheet(false);
     };
     const onDown = (e: PointerEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenMenu(null);
+      if (navRef.current && !navRef.current.contains(e.target as Node)) { setSwitching(false); setOpenMenu(null); }
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("pointerdown", onDown);
@@ -71,12 +77,12 @@ export function Nav() {
   const hoverOpen = (label: string) => {
     if (!canHover()) return;
     cancelClose();
-    setOpenMenu(label);
+    openTo(label);
   };
   const hoverClose = () => {
     if (!canHover()) return;
     cancelClose();
-    closeTimer.current = window.setTimeout(() => setOpenMenu(null), 120);
+    closeTimer.current = window.setTimeout(() => { setSwitching(false); setOpenMenu(null); }, 120);
   };
 
   const pill = scrolled || sheet;
@@ -86,7 +92,7 @@ export function Nav() {
       <nav
         ref={navRef}
         aria-label="Main"
-        className={`mx-auto flex max-w-[1280px] items-center justify-between rounded-full border py-2 pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-200 ease-[var(--ease-out)] sm:pl-6 ${
+        className={`flex items-center justify-between rounded-full border py-2 pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-200 ease-[var(--ease-out)] sm:pl-6 ${
           pill
             ? "border-ink/10 bg-white/80 shadow-[0_8px_30px_rgb(11_14_20/0.08)] backdrop-blur-xl"
             : "border-transparent bg-transparent"
@@ -126,7 +132,7 @@ export function Nav() {
                   type="button"
                   aria-expanded={open}
                   aria-controls={id}
-                  onClick={() => setOpenMenu(open ? null : g.label)}
+                  onClick={() => openTo(open ? null : g.label)}
                   className={base}
                 >
                   {g.label}
@@ -141,6 +147,7 @@ export function Nav() {
                   <div
                     id={id}
                     data-open={open}
+                    data-instant={switching}
                     className={`menu-panel w-[340px] rounded-3xl border border-ink/10 bg-white p-2 shadow-[0_20px_50px_rgb(11_14_20/0.14)] ${
                       open ? "visible scale-100 opacity-100" : "invisible scale-[0.97] opacity-0"
                     }`}
@@ -192,7 +199,7 @@ export function Nav() {
       {sheet && (
         <div
           id="mobile-menu"
-          className="mx-auto mt-2 max-h-[calc(100svh-90px)] max-w-[1280px] overflow-y-auto rounded-[28px] border border-ink/10 bg-white p-5 shadow-[0_20px_60px_rgb(11_14_20/0.18)] lg:hidden"
+          className="mt-2 max-h-[calc(100svh-90px)] overflow-y-auto rounded-[28px] border border-ink/10 bg-white p-5 shadow-[0_20px_60px_rgb(11_14_20/0.18)] lg:hidden"
         >
           {nav.map((g) => (
             <div key={g.label} className="border-b border-ink/10 py-3 last:border-0">
