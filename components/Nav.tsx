@@ -7,7 +7,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { BrandText } from "./BrandText";
 import { nav, earlyAccess, type NavGroup } from "@/content/site";
-import { BTN_PRIMARY, CTA_TEXT, FOCUS, LABEL } from "@/lib/ui";
+import { BTN_PRIMARY, CTA_TEXT, FOCUS, LABEL, WIDE } from "@/lib/ui";
 
 function isActive(pathname: string, href: string) {
   return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
@@ -88,11 +88,11 @@ export function Nav() {
   const pill = scrolled || sheet;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
+    <header className="fixed inset-x-0 top-0 z-50 pt-3">
       <nav
         ref={navRef}
         aria-label="Main"
-        className={`flex items-center justify-between rounded-full border py-2 pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-200 ease-[var(--ease-out)] sm:pl-6 ${
+        className={`${WIDE} flex items-center justify-between rounded-full border py-2 pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-200 ease-[var(--ease-out)] sm:pl-6 ${
           pill
             ? "border-ink/10 bg-white/80 shadow-[0_8px_30px_rgb(11_14_20/0.08)] backdrop-blur-xl"
             : "border-transparent bg-transparent"
@@ -199,7 +199,7 @@ export function Nav() {
       {sheet && (
         <div
           id="mobile-menu"
-          className="mt-2 max-h-[calc(100svh-90px)] overflow-y-auto rounded-[28px] border border-ink/10 bg-white p-5 shadow-[0_20px_60px_rgb(11_14_20/0.18)] lg:hidden"
+          className="mx-auto mt-2 w-[90vw] max-h-[calc(100svh-90px)] overflow-y-auto rounded-[28px] border border-ink/10 bg-white p-5 shadow-[0_20px_60px_rgb(11_14_20/0.18)] lg:hidden"
         >
           {nav.map((g) => (
             <div key={g.label} className="border-b border-ink/10 py-3 last:border-0">

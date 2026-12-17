@@ -7,7 +7,9 @@
 /** Full-width page surface (owner asked for the whole width, 2026-12-17). */
 export const FRAME = "w-full bg-ground";
 
-export const CONTAINER = "mx-auto w-full max-w-[1840px] px-5 sm:px-8 md:px-12 xl:px-16 2xl:px-20";
+/** Owner: content spans 90% of the screen width, centred (2026-12-17). */
+export const WIDE = "mx-auto w-[90vw]";
+export const CONTAINER = WIDE;
 
 export const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink";

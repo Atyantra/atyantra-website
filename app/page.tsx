@@ -6,7 +6,7 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { Reveal } from "@/components/Reveal";
 import { MiniReport } from "@/components/jni";
 import { Cells, CtaBand, Section, Tile } from "@/components/sections";
-import { BTN_GHOST_LIGHT, BTN_LIGHT, H1, LABEL, SUB } from "@/lib/ui";
+import { BTN_GHOST_LIGHT, BTN_LIGHT, H1, LABEL, SUB, WIDE } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
   title: "Atyantra · Network troubleshooting AI and network consulting",
@@ -38,7 +38,7 @@ export default function Home() {
   return (
     <>
       {/* Hero: rounded dark panel with the city video (Cloudflare reference). */}
-      <section className="px-3 pt-[76px] sm:px-4">
+      <section className={`${WIDE} pt-[76px]`}>
         <div className="relative isolate flex min-h-[min(820px,88svh)] flex-col items-center justify-center overflow-hidden rounded-[28px] bg-ink px-6 py-24 text-center">
           <HeroVideo />
           <div
