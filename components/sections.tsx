@@ -9,7 +9,6 @@ import {
   BTN_GHOST_LIGHT,
   BTN_PRIMARY,
   BTN_SECONDARY,
-  CHIP,
   CONTAINER,
   FOCUS,
   H1,
@@ -24,6 +23,13 @@ import {
 } from "@/lib/ui";
 
 export type Cta = { label: string; href: string };
+export type Tone = "ground" | "white" | "dark";
+
+const TONE: Record<Tone, string> = {
+  ground: "bg-ground text-ink",
+  white: "bg-white text-ink",
+  dark: "bg-[#0b0e14] text-inkfg",
+};
 
 function Buttons({ primary, secondary }: { primary?: Cta; secondary?: Cta }) {
   if (!primary && !secondary) return null;
@@ -43,11 +49,20 @@ function Buttons({ primary, secondary }: { primary?: Cta; secondary?: Cta }) {
   );
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
+/** "Learn more" line inside a linked card: underline draws on hover. */
+function CardCta({ children }: { children: ReactNode }) {
+  return (
+    <span className={`mt-8 inline-flex items-center gap-2 self-start font-medium ${BODY}`}>
+      <span className="draw-line">{children}</span>
+      <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" className="nudge" />
+    </span>
+  );
+}
 
 /**
  * Top-of-page hero for inner pages: the page's one entrance animation. With
  * `visual`, text and visual split the width and centre against each other.
+ * `label` names the product or audience in a quiet line above the h1.
  */
 export function PageHero({
   label,
@@ -71,16 +86,16 @@ export function PageHero({
       <div className={`${CONTAINER} ${visual ? "grid items-center gap-12 lg:grid-cols-2" : ""}`}>
         <div>
           <Reveal enter>
-            <p className={CHIP}>
+            <p className="text-[15px] font-medium text-accent">
               <BrandText text={label} />
             </p>
           </Reveal>
           <Reveal enter delay={50}>
-            <h1 className={`mt-6 max-w-[18ch] text-ink ${H1}`}>{title}</h1>
+            <h1 className={`mt-5 max-w-[18ch] text-ink ${H1}`}>{title}</h1>
           </Reveal>
           {lede && (
-            <Reveal enter delay={100} className="mt-6 max-w-[36rem]">
-              <p className={`text-ink/70 ${SUB}`}>{lede}</p>
+            <Reveal enter delay={100} className="mt-6 max-w-[38rem]">
+              <p className={`text-ink/75 ${SUB}`}>{lede}</p>
             </Reveal>
           )}
           <Reveal enter delay={150} className="mt-10">
@@ -94,47 +109,54 @@ export function PageHero({
   );
 }
 
-/** Section heading: mono marker on the left, title and lede on the right. */
+/** Section heading: title and lede, left aligned. */
 export function SectionHead({
-  label,
   title,
   lede,
+  actions,
+  dark = false,
 }: {
-  label: string;
+  label?: string;
   title: ReactNode;
   lede?: ReactNode;
+  actions?: ReactNode;
+  dark?: boolean;
 }) {
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
-      <p className={`${CHIP} lg:pt-3`}>
-        <BrandText text={label} />
-      </p>
-      <div>
-        <h2 className={`max-w-[22ch] text-ink ${H2}`}>{title}</h2>
-        {lede && <p className={`mt-5 max-w-[40rem] text-ink/70 ${SUB}`}>{lede}</p>}
-      </div>
+    <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
+      <h2 className={`max-w-[20ch] ${dark ? "text-white" : "text-ink"} ${H2}`}>{title}</h2>
+      {(lede || actions) && (
+        <div className="max-w-[38rem]">
+          {lede && <p className={`${dark ? "text-inkfg/75" : "text-ink/75"} ${SUB}`}>{lede}</p>}
+          {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
+        </div>
+      )}
     </div>
   );
 }
 
-/** A section separated from the one above by a hairline. */
+/** A section on its own ground; neighbours are told apart by ground, not rules. */
 export function Section({
   id,
   label,
   title,
   lede,
+  tone = "ground",
+  actions,
   children,
 }: {
   id?: string;
-  label: string;
+  label?: string;
   title: ReactNode;
   lede?: ReactNode;
+  tone?: Tone;
+  actions?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <section id={id} className={`rule ${SECTION_PAD} scroll-mt-24`}>
+    <section id={id} aria-label={label} className={`${TONE[tone]} ${SECTION_PAD} scroll-mt-16`}>
       <div className={STACK}>
-        <SectionHead label={label} title={title} lede={lede} />
+        <SectionHead title={title} lede={lede} actions={actions} dark={tone === "dark"} />
         {children}
       </div>
     </section>
@@ -144,79 +166,83 @@ export function Section({
 /** Bold lead sentence running into quieter detail. */
 export function Lead({ lead, children, dark = false }: { lead: ReactNode; children?: ReactNode; dark?: boolean }) {
   return (
-    <p className={`${SUB} ${dark ? "text-inkfg/70" : "text-ink/70"}`}>
+    <p className={`${SUB} ${dark ? "text-inkfg/75" : "text-ink/75"}`}>
       <span className={`font-medium ${dark ? "text-white" : "text-ink"}`}>{lead}</span>
       {children && <> {children}</>}
     </p>
   );
 }
 
-/**
- * Editorial columns: a mono index, a title and a few sentences, each column
- * opened by a hairline. No icons, no boxes.
- */
+/** Points as quiet cards: a title and a few sentences each. Not numbered. */
 export function Columns({
   items,
   cols = 3,
+  dark = false,
 }: {
   items: { title: ReactNode; body: ReactNode }[];
-  cols?: 2 | 3 | 4;
+  cols?: 1 | 2 | 3 | 4;
+  dark?: boolean;
 }) {
-  const grid = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-2 xl:grid-cols-4" }[cols];
+  const grid = { 1: "", 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-2 xl:grid-cols-4" }[cols];
   return (
-    <ol className={`grid gap-x-8 gap-y-12 ${grid}`}>
+    <ul className={`grid gap-4 ${grid}`}>
       {items.map((it, i) => (
-        <li key={i} className="border-t border-ink/15 pt-5">
-          <span className={`${LABEL} text-ink/60`}>{pad(i + 1)}</span>
-          <h3 className={`mt-4 text-ink ${H3}`}>{it.title}</h3>
-          <div className={`mt-2 max-w-[38ch] text-ink/70 ${BODY}`}>{it.body}</div>
+        <li key={i} className={`p-8 ${dark ? TILE_DARK : TILE}`}>
+          <h3 className={`${dark ? "text-white" : "text-ink"} ${H3}`}>{it.title}</h3>
+          <div className={`mt-3 max-w-[40ch] ${dark ? "text-inkfg/75" : "text-ink/75"} ${BODY}`}>{it.body}</div>
         </li>
       ))}
-    </ol>
+    </ul>
   );
 }
 
-/** Numbered rows, like a printed procedure: number, title, explanation. */
+/** A real sequence: numbered rows, number, title, explanation. */
 export function NumberedList({ items }: { items: { title: string; body: ReactNode; tag?: string }[] }) {
   return (
-    <ol className="border-b border-ink/15">
+    <ol className="grid gap-4">
       {items.map((d, i) => (
         <li
           key={d.title}
-          className="grid grid-cols-[40px_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-ink/15 py-6 lg:grid-cols-[40px_minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-x-12"
+          className={`grid grid-cols-[40px_minmax(0,1fr)] gap-x-4 gap-y-2 p-6 md:p-8 lg:grid-cols-[48px_minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-x-10 ${TILE}`}
         >
-          <span className={`${LABEL} pt-1 text-ink/60`}>{pad(i + 1)}</span>
-          <h3 className={`text-ink ${H3}`}>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ground text-[14px] font-medium text-ink tabular-nums">
+            {i + 1}
+          </span>
+          <h3 className={`pt-0.5 text-ink ${H3}`}>
             <BrandText text={d.title} />
             {d.tag && <span className={`ml-3 ${LABEL} text-ink/60`}>{d.tag}</span>}
           </h3>
-          <div className={`col-start-2 max-w-[60ch] text-ink/70 lg:col-start-3 ${BODY}`}>{d.body}</div>
+          <div className={`col-start-2 max-w-[60ch] text-ink/75 lg:col-start-3 ${BODY}`}>{d.body}</div>
         </li>
       ))}
     </ol>
   );
 }
 
-/** Links to related pages as rows: title, one-line note, arrow. */
-export function LinkRows({ items }: { items: { title: string; note: ReactNode; href: string }[] }) {
+/** Links to related pages as cards: title, a line, a call to action. */
+export function LinkRows({
+  items,
+  dark = false,
+}: {
+  items: { title: string; note: ReactNode; href: string; cta?: string }[];
+  dark?: boolean;
+}) {
+  const cols = items.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
   return (
-    <ul className="border-b border-ink/15">
+    <ul className={`grid gap-4 ${cols}`}>
       {items.map((it) => (
-        <li key={it.href} className="border-t border-ink/15">
+        <li key={it.href} className="flex">
           <Link
             href={it.href}
-            className={`group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_auto] ${FOCUS}`}
+            className={`card-link flex w-full flex-col justify-between p-8 ${dark ? TILE_DARK : TILE} ${FOCUS}`}
           >
-            <span className="col-start-1 row-start-1 text-[clamp(20px,1.8vw,24px)] font-medium tracking-[-0.015em] text-ink">
-              <BrandText text={it.title} />
-            </span>
-            <span className={`col-span-2 col-start-1 row-start-2 text-ink/70 md:col-span-1 md:col-start-2 md:row-start-1 ${BODY}`}>{it.note}</span>
-            <ArrowRight
-              size={18}
-              strokeWidth={1.5}
-              aria-hidden="true"
-              className="col-start-2 row-start-1 text-ink/60 transition-transform duration-150 ease-[var(--ease-out)] md:col-start-3 [@media(hover:hover)]:group-hover:translate-x-1 [@media(hover:hover)]:group-hover:text-ink"
-            />
+            <div>
+              <h3 className={`${dark ? "text-white" : "text-ink"} ${H3}`}>
+                <BrandText text={it.title} />
+              </h3>
+              <p className={`mt-3 max-w-[44ch] ${dark ? "text-inkfg/75" : "text-ink/75"} ${BODY}`}>{it.note}</p>
+            </div>
+            <CardCta>{it.cta ?? "Learn more"}</CardCta>
           </Link>
         </li>
       ))}
@@ -224,7 +250,7 @@ export function LinkRows({ items }: { items: { title: string; note: ReactNode; h
   );
 }
 
-/** Card. Put a visual in `children`; it sits under the copy. */
+/** Card. Put a visual in `children`; it sits under the copy on a lit panel. */
 export function Tile({
   label,
   title,
@@ -250,45 +276,35 @@ export function Tile({
     <>
       <div>
         {label && (
-          <p className={`${LABEL} ${dark ? "text-inkfg/60" : "text-ink/60"}`}>
+          <p className={`text-[14px] font-medium ${dark ? "text-inkfg/70" : "text-ink/60"}`}>
             <BrandText text={label} />
           </p>
         )}
         {title && (
-          <h3 className="mt-3 text-[clamp(24px,2.2vw,30px)] font-medium leading-tight tracking-[-0.02em]">
+          <h3 className={`${label ? "mt-2" : ""} text-[clamp(22px,1.9vw,28px)] font-medium leading-tight tracking-[-0.02em]`}>
             {title}
           </h3>
         )}
         {(lead || body) && (
-          <div className={title || label ? "mt-3 max-w-[46ch]" : "max-w-[46ch]"}>
+          <div className="mt-3 max-w-[46ch]">
             {lead ? (
               <Lead lead={lead} dark={dark}>
                 {body}
               </Lead>
             ) : (
-              <p className={`${BODY} ${dark ? "text-inkfg/70" : "text-ink/70"}`}>{body}</p>
+              <p className={`${BODY} ${dark ? "text-inkfg/75" : "text-ink/75"}`}>{body}</p>
             )}
           </div>
         )}
+        {href && cta && <CardCta>{cta}</CardCta>}
       </div>
-      {children && <div className="mt-8">{children}</div>}
-      {href && cta && (
-        <span className={`mt-8 inline-flex items-center gap-2 font-medium ${BODY}`}>
-          {cta}
-          <ArrowRight
-            size={16}
-            strokeWidth={1.5}
-            aria-hidden="true"
-            className="transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:translate-x-1"
-          />
-        </span>
-      )}
+      {children && <div className="mt-8 flex flex-1 flex-col justify-end">{children}</div>}
     </>
   );
-  const surface = `flex h-full flex-col justify-between overflow-hidden p-6 md:p-8 ${dark ? TILE_DARK : `${TILE} text-ink`} ${className}`;
+  const surface = `flex h-full flex-col overflow-hidden p-8 ${dark ? TILE_DARK : `${TILE} text-ink`} ${className}`;
   if (href) {
     return (
-      <Link href={href} className={`group ${surface} ${FOCUS}`}>
+      <Link href={href} className={`card-link ${surface} ${FOCUS}`}>
         {inner}
       </Link>
     );
@@ -321,11 +337,11 @@ export function CtaBand({
   secondary?: Cta;
 }) {
   return (
-    <section className="rule py-12 md:py-16">
-      <div className="mx-auto grid w-[90%] gap-10 rounded-[20px] bg-ink px-8 py-16 md:px-12 md:py-20 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
+    <section className="bg-ground pt-8 pb-24 md:pb-32">
+      <div className="lit-dark mx-auto grid w-[90%] gap-10 overflow-hidden rounded-[20px] px-8 py-16 md:px-14 md:py-24 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
         <div>
           <h2 className={`max-w-[20ch] text-white ${H2}`}>{title}</h2>
-          {lede && <p className={`mt-5 max-w-[40rem] text-inkfg/70 ${SUB}`}>{lede}</p>}
+          {lede && <p className={`mt-5 max-w-[40rem] text-inkfg/80 ${SUB}`}>{lede}</p>}
         </div>
         <div className="flex flex-wrap gap-3 lg:justify-end">
           <Link href={primary.href} className={BTN_LIGHT}>
@@ -345,8 +361,8 @@ export function CtaBand({
 /** Small status line, e.g. "Pre-launch". */
 export function StatusNote({ children }: { children: ReactNode }) {
   return (
-    <p className="inline-flex items-center gap-2 font-mono text-[13px] leading-5 text-ink/70">
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-ink/70" />
+    <p className="inline-flex items-center gap-2 text-[14px] font-medium leading-5 text-ink/75">
+      <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
       {children}
     </p>
   );

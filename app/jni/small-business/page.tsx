@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/meta";
 import { MiniReport } from "@/components/jni";
-import { Columns, CtaBand, NumberedList, PageHero, Section, StatusNote } from "@/components/sections";
+import { Columns, CtaBand, PageHero, Section, StatusNote } from "@/components/sections";
 import { BODY, H3 } from "@/lib/ui";
 
 const description =
@@ -72,9 +72,9 @@ export default function SmallBusinessPage() {
       </Section>
 
       <Section id="what" label="What jNI does" title="The answer, the evidence, the steps">
-        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <NumberedList items={does} />
-          <div className="mx-auto w-full max-w-[440px]">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Columns items={does} cols={1} />
+          <div className="flex w-full">
             <MiniReport />
           </div>
         </div>

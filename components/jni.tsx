@@ -162,37 +162,97 @@ export function StatusList() {
   );
 }
 
-/**
- * The rich moment: a compact investigation report, set like a printout.
- * Same fictional network as SampleFinding, and it says so.
- */
-export function MiniReport({ count = 3 }: { count?: number }) {
-  const picks = [sampleFindings[1], sampleFindings[2], sampleFindings[4]].slice(0, count);
+/** The jNI window on a lit panel, sized for a column beside text. */
+export function MiniReport() {
   return (
-    <figure className="overflow-hidden rounded-xl border border-ink/10 bg-white text-ink shadow-[0_8px_24px_rgb(0_0_0/0.08)]">
-      <div className="flex items-center justify-between gap-4 border-b border-dashed border-ink/20 px-5 py-3 font-mono text-[12px] leading-4 text-ink/60">
-        <span>Investigation 0142</span>
-        <span>Read-only · 6 checks</span>
+    <div className="lit flex w-full items-center rounded-[20px] p-5 md:p-8">
+      <JniWindow compact />
+    </div>
+  );
+}
+
+/**
+ * jNI as an app window: the investigations list beside the open one. Shows
+ * the product's own subject (a symptom, a cause, labelled findings, steps)
+ * on a demo network, named as such in the title bar. `compact` drops the
+ * list for small panels.
+ */
+export function JniWindow({ compact = false }: { compact?: boolean }) {
+  const list = [
+    { title: "Internet down", place: "Front office", state: "Cause found", active: true },
+    { title: "Printer offline", place: "Second floor", state: "Cause found", active: false },
+    { title: "Wi-Fi keeps dropping", place: "Meeting room", state: "Checking", active: false },
+  ];
+  const findings = [sampleFindings[1], sampleFindings[2], sampleFindings[4]];
+  return (
+    <div
+      aria-hidden="true"
+      className="overflow-hidden rounded-xl border border-ink/10 bg-white text-left text-ink shadow-[0_24px_60px_-20px_rgb(11_14_20/0.25)]"
+    >
+      <div className="flex items-center gap-3 border-b border-ink/10 bg-[#f6f8fb] px-4 py-2.5">
+        <span className="flex gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+        </span>
+        <span className="truncate text-[12px] font-medium text-ink/70">jNI · Demo network</span>
+        <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[12px] text-ink/70">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          Read-only
+        </span>
       </div>
-      <div className="px-5 pt-4">
-        <p className="font-mono text-[12px] leading-4 text-ink/60">Symptom</p>
-        <p className="mt-1 text-[15px] font-medium">“The internet is down.”</p>
-        <p className="mt-4 font-mono text-[12px] leading-4 text-ink/60">Most likely cause</p>
-        <p className="mt-1 border-l-2 border-accent pl-3 text-[14px] leading-5 text-ink">
-          This laptop was given a DNS server that does not answer. The internet link is fine.
-        </p>
+      <div className={compact ? "" : "grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]"}>
+        {!compact && (
+          <div className="hidden border-r border-ink/10 bg-[#fafbfd] p-3 md:block">
+            <p className="px-2 pt-1 pb-2 text-[12px] font-medium text-ink/60">Investigations</p>
+            <ul className="space-y-1">
+              {list.map((it) => (
+                <li
+                  key={it.title}
+                  className={`rounded-lg px-3 py-2.5 ${it.active ? "bg-white shadow-[0_1px_0_rgb(11_14_20/0.06)] ring-1 ring-ink/10" : ""}`}
+                >
+                  <p className="text-[13px] font-medium">{it.title}</p>
+                  <p className="mt-0.5 flex items-center justify-between text-[12px] text-ink/60">
+                    {it.place}
+                    <span className={it.state === "Checking" ? "text-accent" : "text-ink/60"}>{it.state}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div className="p-5 md:p-6">
+          <p className="text-[12px] text-ink/60">Symptom</p>
+          <p className="mt-1 text-[16px] font-medium">“The internet is down.”</p>
+          <div className="mt-4 rounded-lg bg-[#eef3fe] px-4 py-3">
+            <p className="text-[12px] font-medium text-accent">Most likely cause</p>
+            <p className="mt-1 text-[14px] leading-5">
+              This laptop was given a DNS server that does not answer. The internet link is fine.
+            </p>
+          </div>
+          <ul className="mt-4 space-y-3">
+            {findings.map((f) => (
+              <li key={f.text} className="flex items-start gap-3">
+                <FindingLabel label={f.label} />
+                <p className="text-[13px] leading-5 text-ink/75">{f.text}</p>
+              </li>
+            ))}
+          </ul>
+          {!compact && (
+            <div className="mt-5 border-t border-ink/10 pt-4">
+              <p className="text-[12px] text-ink/60">Next steps</p>
+              <ol className="mt-2 space-y-1.5">
+                {sampleSteps.slice(0, 2).map((s, i) => (
+                  <li key={s} className="flex gap-2 text-[13px] leading-5 text-ink/75">
+                    <span className="font-medium text-ink">{i + 1}.</span>
+                    {s}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+        </div>
       </div>
-      <ul className="mt-4 space-y-3 border-t border-ink/10 px-5 py-4">
-        {picks.map((f) => (
-          <li key={f.text} className="flex items-start gap-3">
-            <FindingLabel label={f.label} />
-            <p className="text-[13px] leading-5 text-ink/70">{f.text}</p>
-          </li>
-        ))}
-      </ul>
-      <figcaption className="border-t border-ink/10 px-5 py-3 font-mono text-[12px] leading-4 text-ink/60">
-        Illustration · fictional network
-      </figcaption>
-    </figure>
+    </div>
   );
 }

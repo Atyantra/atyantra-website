@@ -166,3 +166,21 @@ Supersedes the bento/pill parts of Deviations 9–10 above.
 - **Radius by size.** Controls 8–10, cards 12–16, panels 20. Buttons are 44px, radius 10.
 - **Motion.** One entrance per page (hero fade-and-rise, `.enter`), nothing on scroll, one curve
   `cubic-bezier(0.22, 1, 0.36, 1)`. The wireframe turns slowly; no float, rock or scan.
+
+## Corporate pass (2026-12-17, owner-directed)
+
+Owner found the unslop pass sparse and unprofessional (hero report card, "What we do" rows).
+Rebuilt with `design-taste-frontend` (tasteskill) and `frontend-design`; supersedes the unslop
+section above where they differ.
+
+- **Hero:** full first screen, city video, company claim on the calm left, three company values
+  along the bottom edge. No product card in the hero.
+- **Sections** are told apart by ground (ground / white / dark), never by hairline rules. Heading
+  left, lede and actions right on desktop. No label above headings.
+- **One card system:** white cards, radius 20, 1px ink/10 border, padding 32; a linked card lifts
+  2px and its call-to-action underline draws on hover (`.card-link`, `.draw-line`).
+- **Lit panels** (`.lit`, `.lit-dark`) inside cards hold the real product UI (`JniWindow`, the jNI
+  app on a demo network) or a diagram (`NetworkDiagram`, pulses along the links). No captions under
+  visuals.
+- Numbers only on real sequences (`NumberedList`); other points are `Columns`. Mono only inside the
+  product UI (the evidence tags).

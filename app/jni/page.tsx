@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/meta";
 import { Reveal } from "@/components/Reveal";
 import { Wireframe } from "@/components/Wireframe";
 import { MiniReport, StatusList } from "@/components/jni";
-import { CtaBand, LinkRows, NumberedList, PageHero, Section, StatusNote } from "@/components/sections";
+import { Columns, CtaBand, LinkRows, PageHero, Section, StatusNote } from "@/components/sections";
 
 const description =
   "jNI is a network troubleshooting AI. Describe the problem; jNI checks the network read-only, finds the root cause, and labels each finding as fact, inference or unknown.";
@@ -60,9 +60,9 @@ export default function JniPage() {
       </PageHero>
 
       <Section id="what" label="What jNI does" title="The cause, the evidence, the steps">
-        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          <NumberedList items={does} />
-          <div className="mx-auto w-full max-w-[440px]">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Columns items={does} cols={1} />
+          <div className="flex w-full">
             <MiniReport />
           </div>
         </div>

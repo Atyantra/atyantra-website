@@ -1,13 +1,12 @@
 // Shared layout + type tokens.
 //
-// Unslopped 2026-12-17 (unslop skill by @heydamir, CC BY 4.0). Direction:
-// exact, candid, unhurried; the world of the network cabinet and the printed
-// fault report. Chrome stays quiet ink-on-blue-white; the evidence report and
-// the switch wireframe are the only rich moments. Signature: label-tape tags
-// (FACT, INFERENCE, ...) in IBM Plex Mono.
+// Corporate pass 2026-12-17 (design-taste-frontend, frontend-design): one
+// system of white cards on the blue-white ground, lit panels that hold the
+// product UI or a diagram, sections separated by ground changes, not rules.
+// Mono is kept only inside product UI (the evidence tags).
 //
-// Contrast floor: body text ink/70 or stronger, meta ink/60 (~5:1 on ground).
-// Radius by size: controls 8-10, cards 12-16, panels 20.
+// Contrast floor: body text ink/75 or stronger on cards and ground.
+// Radius: controls 10, cards 20, panels inside cards 12.
 
 /** Full-width page surface. */
 export const FRAME = "w-full bg-ground";
@@ -20,12 +19,12 @@ export const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink";
 
 export const H1 =
-  "text-[clamp(40px,5.4vw,72px)] font-medium leading-[1.04] tracking-[-0.03em] text-balance";
+  "text-[clamp(42px,5.6vw,80px)] font-medium leading-[1.02] tracking-[-0.035em] text-balance";
 export const H2 =
-  "text-[clamp(30px,3.4vw,48px)] font-medium leading-[1.08] tracking-[-0.025em] text-balance";
-export const H3 = "text-[17px] font-medium leading-6";
+  "text-[clamp(32px,3.6vw,54px)] font-medium leading-[1.06] tracking-[-0.03em] text-balance";
+export const H3 = "text-[20px] font-medium leading-7 tracking-[-0.01em]";
 export const SUB = "text-[clamp(17px,1.3vw,19px)] leading-[1.6]";
-export const BODY = "text-[15px] leading-6";
+export const BODY = "text-[16px] leading-6";
 /** Meta, captions, small labels: mono, sentence case, no tracking. */
 export const LABEL = "font-mono text-[12px] leading-4";
 export const CTA_TEXT = "text-[15px]";
@@ -46,9 +45,9 @@ const FOCUS_LIGHT =
 export const BTN_LIGHT = `inline-flex h-11 items-center gap-2 rounded-[10px] bg-white px-5 font-medium text-ink ${CTA_TEXT} ${PRESS} [@media(hover:hover)]:hover:bg-white/85 ${FOCUS_LIGHT}`;
 export const BTN_GHOST_LIGHT = `inline-flex h-11 items-center gap-2 rounded-[10px] border border-white/25 px-5 font-medium text-white ${CTA_TEXT} ${PRESS} [@media(hover:hover)]:hover:border-white/50 ${FOCUS_LIGHT}`;
 
-export const SECTION_PAD = "py-24 md:py-32";
-export const STACK = `${CONTAINER} flex flex-col gap-12 md:gap-16`;
+export const SECTION_PAD = "py-20 md:py-28";
+export const STACK = `${CONTAINER} flex flex-col gap-10 md:gap-14`;
 
 /** Card surfaces. */
-export const TILE = "rounded-2xl border border-ink/10 bg-white";
-export const TILE_DARK = "rounded-2xl bg-ink text-inkfg";
+export const TILE = "rounded-[20px] border border-ink/10 bg-white";
+export const TILE_DARK = "rounded-[20px] border border-white/10 bg-[#111827] text-inkfg";

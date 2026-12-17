@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { pageMetadata } from "@/lib/meta";
 import { HeroVideo } from "@/components/HeroVideo";
 import { Reveal } from "@/components/Reveal";
-import { MiniReport } from "@/components/jni";
-import { Columns, CtaBand, LinkRows, Section } from "@/components/sections";
-import { BTN_GHOST_LIGHT, BTN_LIGHT, H1, SUB, WIDE } from "@/lib/ui";
+import { JniWindow } from "@/components/jni";
+import { NetworkDiagram } from "@/components/NetworkDiagram";
+import { Check } from "lucide-react";
+import { CtaBand, Section, Tile } from "@/components/sections";
+import { BTN_GHOST_LIGHT, BTN_LIGHT, BTN_PRIMARY, BTN_SECONDARY, H1, SUB, WIDE } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
   title: "Atyantra · Network troubleshooting AI and network consulting",
@@ -16,102 +17,170 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const offer = [
+// How the company works. Values, not product features: the product's
+// controls live on /security.
+const values = [
   {
-    title: "jNI",
-    note: "Network troubleshooting AI. Read-only checks, a root cause, and a label on every finding. Pre-launch.",
-    href: "/jni",
+    title: "Evidence before claims",
+    body: "We say what we know, and show how we know it.",
   },
   {
-    title: "Small and medium business",
-    note: "“Why is the internet down?” answered in plain English, for offices up to about 500 devices.",
-    href: "/jni/small-business",
+    title: "People stay in charge",
+    body: "Our tools advise. The people who run the network decide.",
   },
   {
-    title: "Enterprise",
-    note: "Root cause across sites, with evidence your engineers can check. Pilots are planned.",
-    href: "/jni/enterprise",
-  },
-  {
-    title: "Network consulting",
-    note: "Advice for organisations on designing, running and fixing their commercial networks.",
-    href: "/services",
+    title: "Honest about the unknown",
+    body: "“Not determined yet” is a valid answer. We would rather say it than guess.",
   },
 ];
 
-const trust = [
+const solutions = [
   {
-    title: "Read-only",
-    body: "jNI looks at devices. It does not change them. In version 1, every fix is a step a person performs.",
+    title: "Small and medium business",
+    note: "For offices up to about 500 devices. “Why is the internet down?” answered in plain English, for the owner, the office IT admin and the technician they call.",
+    href: "/jni/small-business",
+    cta: "jNI for small business",
+    facts: [
+      "Internet, DNS, DHCP, Wi-Fi and printer faults",
+      "Planned as a Windows app; your network map stays on the laptop",
+      "Works with MikroTik and Cisco IOS today",
+    ],
   },
   {
-    title: "Evidence on every finding",
-    body: "Each finding is labelled fact, inference or unknown, with where it came from and how old it is.",
-  },
-  {
-    title: "Only what a step needs leaves your site",
-    body: "Identifying values are replaced before they leave, over an outbound-only signed connection.",
+    title: "Enterprise",
+    note: "For multi-site networks. Root cause across sites, routing and BGP first, with evidence your engineers can check. Pilots are planned.",
+    href: "/jni/enterprise",
+    cta: "jNI for enterprise",
+    facts: [
+      "A Linux collector inside your network, as a container or VM",
+      "Read-only accounts and an outbound-only, signed connection",
+      "An audit record of every step",
+    ],
   },
 ];
 
 export default function Home() {
   return (
     <>
-      {/* Hero: the city video as the scene, text on its calm left side, the
-          report rising from the bottom edge. */}
-      <section className={`${WIDE} pt-[76px]`}>
-        <div className="relative isolate overflow-hidden rounded-[20px] bg-ink lg:min-h-[min(860px,calc(100svh-96px))]">
+      {/* Hero: the city video fills the first screen; the company's claim on
+          the calm left, its values along the bottom edge. */}
+      <section className={`${WIDE} pt-[72px]`}>
+        <div className="relative isolate flex min-h-[calc(100svh-88px)] flex-col justify-between overflow-hidden rounded-[20px] bg-ink">
           <HeroVideo />
           <div aria-hidden="true" className="hero-shade absolute inset-0" />
-          <div className="relative grid gap-12 px-6 pt-20 sm:px-10 md:px-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pt-28">
-            <div className="lg:pb-28">
-              <Reveal enter>
-                <h1 className={`max-w-[20ch] text-white ${H1}`}>
-                  We build technology products. Our first is jNI.
-                </h1>
-              </Reveal>
-              <Reveal enter delay={50} className="mt-6 max-w-[34rem]">
-                <p className={`text-white/75 ${SUB}`}>
-                  jNI finds why a network is broken and shows the evidence. It checks the network
-                  without changing anything, works out the root cause, and explains it in plain words.
-                </p>
-              </Reveal>
-              <Reveal enter delay={100} className="mt-10 flex flex-wrap gap-3">
-                <Link href="/jni" className={BTN_LIGHT}>
-                  See jNI
-                </Link>
-                <Link href="/contact" className={BTN_GHOST_LIGHT}>
-                  Talk to us
-                </Link>
-              </Reveal>
-            </div>
-            <Reveal enter delay={150} className="self-end lg:justify-self-end">
-              <div className="w-full max-w-[440px] translate-y-16">
-                <MiniReport />
-              </div>
+          <div className="relative px-6 pt-16 sm:px-10 md:px-14 lg:pt-24">
+            <Reveal enter>
+              <h1 className={`max-w-[17ch] text-white ${H1}`}>
+                We build technology products. Our first is jNI.
+              </h1>
+            </Reveal>
+            <Reveal enter delay={60} className="mt-6 max-w-[36rem]">
+              <p className={`text-white/80 ${SUB}`}>
+                Atyantra is a technology company. jNI, our network troubleshooting AI, finds why a
+                network is broken and shows the evidence. We also advise organisations on their
+                commercial networks.
+              </p>
+            </Reveal>
+            <Reveal enter delay={120} className="mt-10 flex flex-wrap gap-3">
+              <Link href="/jni" className={BTN_LIGHT}>
+                Explore jNI
+              </Link>
+              <Link href="/contact" className={BTN_GHOST_LIGHT}>
+                Talk to us
+              </Link>
             </Reveal>
           </div>
+          <Reveal enter delay={200} className="relative mt-16">
+            <ul className="grid border-t border-white/15 md:grid-cols-3">
+              {values.map((v, i) => (
+                <li
+                  key={v.title}
+                  className={`px-6 py-6 sm:px-10 md:px-14 md:py-8 ${i > 0 ? "border-t border-white/15 md:border-t-0 md:border-l" : ""}`}
+                >
+                  <p className="text-[17px] font-medium text-white">{v.title}</p>
+                  <p className="mt-1.5 max-w-[34ch] text-[15px] leading-6 text-white/75">{v.body}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
 
-      <Section id="what-we-do" label="What we do" title="One product, and the network experience behind it">
-        <LinkRows items={offer} />
+      <Section
+        id="what-we-do"
+        label="What we do"
+        title="A product company with a consulting practice"
+        lede="We build software for the people who keep networks running, and we bring the same experience to organisations that need advice on theirs."
+      >
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Tile
+            label="Product"
+            title="jNI"
+            body="A network troubleshooting AI. Describe the problem; jNI checks the network read-only, finds the root cause and labels every finding. Pre-launch."
+            href="/jni"
+            cta="Explore jNI"
+          >
+            <div className="lit -mx-8 -mb-8 h-[280px] overflow-hidden px-8 pt-8 md:h-[300px]">
+              <JniWindow compact />
+            </div>
+          </Tile>
+          <Tile
+            label="Services"
+            title="Network consulting"
+            body="Advice for organisations on designing, running and fixing their commercial networks, from a single office to many sites."
+            href="/services"
+            cta="See our services"
+          >
+            <div className="lit -mx-8 -mb-8 flex h-[280px] items-center justify-center overflow-hidden px-8 md:h-[300px]">
+              <NetworkDiagram className="max-w-[520px]" />
+            </div>
+          </Tile>
+        </div>
       </Section>
 
       <Section
-        id="trust"
-        label="How we build"
-        title="Trust is the product"
-        lede="Three rules jNI works within. The full list is on the security page."
+        id="jni"
+        label="jNI"
+        tone="white"
+        title="Find out why the network broke, with the evidence beside it"
+        lede="Describe the problem in plain words. jNI checks the network without changing anything, works out the most likely cause, and labels each finding as fact, inference or unknown."
+        actions={
+          <>
+            <Link href="/jni/how-it-works" className={BTN_PRIMARY}>
+              See how jNI works
+            </Link>
+            <Link href="/contact?topic=early-smb" className={BTN_SECONDARY}>
+              Join early access
+            </Link>
+          </>
+        }
       >
-        <Columns items={trust} />
-        <Link
-          href="/security"
-          className="inline-flex items-center gap-2 self-start font-medium text-ink underline-offset-4 hover:underline"
-        >
-          How jNI handles your network
-          <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
-        </Link>
+        <div className="lit rounded-[20px] p-4 sm:p-8 lg:p-14">
+          <JniWindow />
+        </div>
+      </Section>
+
+      <Section
+        id="solutions"
+        label="Solutions"
+        tone="dark"
+        title="One product for two kinds of network"
+        lede="A small office and a multi-site enterprise fail in different ways. jNI meets each where it is."
+      >
+        <div className="grid gap-4 lg:grid-cols-2">
+          {solutions.map((s) => (
+            <Tile key={s.href} dark title={s.title} body={s.note} href={s.href} cta={s.cta}>
+              <ul className="lit-dark -mx-8 -mb-8 grid gap-px border-t border-white/10 px-8 py-6">
+                {s.facts.map((f) => (
+                  <li key={f} className="flex items-center gap-3 py-2 text-[15px] text-inkfg/85">
+                    <Check size={16} strokeWidth={2} aria-hidden="true" className="shrink-0 text-[#7aa2ff]" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </Tile>
+          ))}
+        </div>
       </Section>
 
       <CtaBand
