@@ -59,7 +59,7 @@ export default function JniPage() {
         </Reveal>
       </PageHero>
 
-      <Section id="what" label="What jNI does" title="The cause, the evidence, the steps">
+      <Section id="what" tone="white" label="What jNI does" title="The cause, the evidence, the steps">
         <div className="grid gap-4 lg:grid-cols-2">
           <Columns items={does} cols={1} />
           <div className="flex w-full">
@@ -73,10 +73,10 @@ export default function JniPage() {
       </Section>
 
       <Section
-        id="status"
+        id="status" tone="white"
         label="Where jNI stands"
-        title="Pre-launch, and honest about it"
-        lede="jNI is being built now. This is what exists today and what is planned."
+        title="What exists today, and what is planned"
+        lede="jNI is being built now. Each line says whether it is built, in progress or planned."
       >
         <StatusList />
       </Section>

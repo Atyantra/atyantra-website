@@ -7,7 +7,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { BrandText } from "./BrandText";
 import { nav, earlyAccess, type NavGroup } from "@/content/site";
-import { BTN_PRIMARY, CTA_TEXT, FOCUS, LABEL, WIDE } from "@/lib/ui";
+import { BTN_PRIMARY, CTA_TEXT, FOCUS, WIDE } from "@/lib/ui";
 
 function isActive(pathname: string, href: string) {
   return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
@@ -209,7 +209,7 @@ export function Nav() {
                 </Link>
               ) : (
                 <>
-                  <p className={`px-3 pb-1 text-ink/60 ${LABEL}`}>{g.label}</p>
+                  <p className="px-3 pb-1 text-[13px] font-medium text-ink/60">{g.label}</p>
                   <ul>
                     {g.items?.map((i) => (
                       <li key={i.href}>

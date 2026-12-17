@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { company, footerGroups } from "@/content/site";
-import { CONTAINER, FOCUS, FRAME, LABEL } from "@/lib/ui";
+import { CONTAINER, FOCUS, FRAME } from "@/lib/ui";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -27,7 +27,7 @@ export function Footer() {
           <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {footerGroups.map((g) => (
               <div key={g.label}>
-                <p className={`text-ink/60 ${LABEL}`}>{g.label}</p>
+                <p className="text-[13px] font-medium text-ink/60">{g.label}</p>
                 <ul className="mt-4 space-y-3">
                   {g.items.map((l) => (
                     <li key={l.href}>

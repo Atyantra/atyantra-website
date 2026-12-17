@@ -39,7 +39,7 @@ const does = [
   },
   {
     title: "Explains the cause in plain English",
-    body: "No jargon wall. jNI says what it checked, what it found and what it could not find, in words an office owner can follow.",
+    body: "jNI says what it checked, what it found and what it could not find, in words an office owner can follow.",
   },
   {
     title: "Gives numbered steps",
@@ -60,10 +60,11 @@ export default function SmallBusinessPage() {
         lede="jNI checks your office network without changing anything, finds the most likely cause, and tells you what to do next."
         primary={{ label: "Join early access", href: "/contact?topic=early-smb" }}
         secondary={{ label: "How jNI works", href: "/jni/how-it-works" }}
+        visual={<MiniReport />}
       />
 
       <Section
-        id="problem"
+        id="problem" tone="white"
         label="The problem"
         title="Small offices run on networks nobody is watching"
         lede="The network is critical to the business, but there is rarely anyone whose job it is to understand it."
@@ -80,7 +81,7 @@ export default function SmallBusinessPage() {
         </div>
       </Section>
 
-      <Section id="for" label="Who it is for" title="Offices up to about 500 devices">
+      <Section id="for" tone="white" label="Who it is for" title="Offices up to about 500 devices">
         <ul className={`flex flex-wrap gap-x-8 gap-y-3 text-ink ${BODY}`}>
           {audience.map((a) => (
             <li key={a} className="flex items-center gap-3">

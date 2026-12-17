@@ -52,14 +52,14 @@ export default function AboutPage() {
         secondary={{ label: "Talk to us", href: "/contact" }}
       />
 
-      <Section id="what" label="What we do" title="A product company with a consulting practice">
+      <Section id="what" tone="white" label="What we do" title="A product company with a consulting practice">
         <LinkRows items={work} />
       </Section>
 
       <Section
         id="principles"
         label="How we build"
-        title="Trust is the product"
+        title="How we build"
         lede="Four rules we hold ourselves to, in the product and on this site."
       >
         <Columns items={principles} cols={4} />

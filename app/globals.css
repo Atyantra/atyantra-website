@@ -48,6 +48,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 ::selection {
   background: rgb(11 14 20 / 0.15);
 }
@@ -151,6 +158,11 @@ body {
     radial-gradient(70% 90% at 15% 0%, #2a3c63 0%, rgb(42 60 99 / 0) 60%),
     radial-gradient(80% 80% at 95% 100%, #1d4bb8 0%, rgb(29 75 184 / 0) 60%),
     #111827;
+}
+
+/* Cards on a white section take a faint tint so they still read as cards. */
+.tone-white .tile {
+  background-color: #f5f7fa;
 }
 
 /* Linked cards lift 2px and gain a soft shadow, only on a real pointer. */

@@ -165,7 +165,7 @@ export default function Home() {
         label="Solutions"
         tone="dark"
         title="One product for two kinds of network"
-        lede="A small office and a multi-site enterprise fail in different ways. jNI meets each where it is."
+        lede="A small office and a multi-site enterprise break in different ways, so jNI is set up differently for each."
       >
         <div className="grid gap-4 lg:grid-cols-2">
           {solutions.map((s) => (

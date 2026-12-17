@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/meta";
+import { H3, TILE } from "@/lib/ui";
 import { FlowCompare, LabelLegend, SampleFinding } from "@/components/jni";
 import { CtaBand, NumberedList, PageHero, Section } from "@/components/sections";
 import { howItWorks, rules } from "@/content/jni";
@@ -24,7 +25,7 @@ export default function HowItWorksPage() {
         secondary={{ label: "Security", href: "/security" }}
       />
 
-      <Section id="steps" label="Four steps" title="What happens when you ask">
+      <Section id="steps" tone="white" label="Four steps" title="What happens when you ask">
         <NumberedList items={howItWorks} />
       </Section>
 
@@ -38,13 +39,20 @@ export default function HowItWorksPage() {
       </Section>
 
       <Section
-        id="evidence"
+        id="evidence" tone="white"
         label="What we mean by evidence"
         title="Every finding carries a label"
         lede="Each finding says what kind of statement it is, where it came from and how old it is. When jNI cannot tell, it says so."
       >
-        <LabelLegend />
-        <SampleFinding />
+        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+          <div className={`p-8 ${TILE}`}>
+            <h3 className={`text-ink ${H3}`}>The four labels</h3>
+            <div className="mt-6 [&_dl]:sm:grid-cols-1">
+              <LabelLegend />
+            </div>
+          </div>
+          <SampleFinding />
+        </div>
       </Section>
 
       <Section id="rules" label="Rules" title="Five rules jNI works within">

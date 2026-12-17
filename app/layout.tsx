@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
@@ -23,6 +23,8 @@ const plexMono = IBM_Plex_Mono({
 
 const description =
   "Atyantra builds technology products. Our first is jNI, a network troubleshooting AI that finds why a network is broken and shows the evidence.";
+
+export const viewport: Viewport = { themeColor: "#e8edf3" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

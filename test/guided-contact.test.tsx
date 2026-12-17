@@ -31,7 +31,7 @@ describe("GuidedContact", () => {
     await user.type(await screen.findByLabelText(/work email/i), "owner@example.com");
     await user.click(screen.getByRole("button", { name: "Send" }));
 
-    expect(await screen.findByText("Thank you.")).toBeInTheDocument();
+    expect(await screen.findByText("Thank you")).toBeInTheDocument();
     const body = JSON.parse(fetchMock.mock.calls[0][1]!.body as string);
     expect(body).toMatchObject({
       topic: "early-smb",
@@ -67,7 +67,7 @@ describe("GuidedContact", () => {
     await user.click(screen.getByRole("button", { name: "Press" }));
     await user.type(await screen.findByLabelText(/work email/i), "nope");
     await user.click(screen.getByRole("button", { name: "Send" }));
-    expect(screen.getByText(/please enter an email address/i)).toBeInTheDocument();
+    expect(screen.getByText(/enter an email address like/i)).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });

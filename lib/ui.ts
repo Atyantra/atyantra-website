@@ -49,5 +49,5 @@ export const SECTION_PAD = "py-20 md:py-28";
 export const STACK = `${CONTAINER} flex flex-col gap-10 md:gap-14`;
 
 /** Card surfaces. */
-export const TILE = "rounded-[20px] border border-ink/10 bg-white";
+export const TILE = "tile rounded-[20px] border border-ink/10 bg-white";
 export const TILE_DARK = "rounded-[20px] border border-white/10 bg-[#111827] text-inkfg";

@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { BrandText } from "./BrandText";
 import { formatSubmission, isEmail, MAX_MESSAGE, topics, type Topic } from "@/lib/contact";
 import { company } from "@/content/site";
-import { BODY, BTN_PRIMARY, BTN_SECONDARY, FOCUS, H2, LABEL } from "@/lib/ui";
+import { BODY, BTN_PRIMARY, BTN_SECONDARY, FOCUS, H2 } from "@/lib/ui";
 
 type Status = "idle" | "sending" | "done" | "fallback";
 
@@ -96,9 +96,9 @@ export function GuidedContact() {
   if (status === "done" && topic) {
     return (
       <div className="max-w-2xl" aria-live="polite">
-        <p className={`${LABEL} text-ink/65`}>Sent</p>
+        <p className={`text-[14px] font-medium text-ink/70`}>Sent</p>
         <h2 ref={headingRef} tabIndex={-1} className={`mt-3 text-ink outline-none ${H2}`}>
-          Thank you.
+          Thank you
         </h2>
         <p className={`mt-5 text-ink/80 ${BODY}`}>{topic.done}</p>
         <Link href="/jni" className={`mt-8 ${BTN_SECONDARY}`}>
@@ -118,7 +118,7 @@ export function GuidedContact() {
     const href = `mailto:${company.email.sales}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
     return (
       <div className="max-w-2xl" aria-live="polite">
-        <p className={`${LABEL} text-ink/65`}>Not sent yet</p>
+        <p className={`text-[14px] font-medium text-ink/70`}>Not sent yet</p>
         <h2 ref={headingRef} tabIndex={-1} className={`mt-3 text-ink outline-none ${H2}`}>
           We could not send this from the site.
         </h2>
@@ -150,7 +150,7 @@ export function GuidedContact() {
             ← Back
           </button>
         )}
-        <p className={`${LABEL} text-ink/65`}>
+        <p className={`text-[14px] font-medium text-ink/70`}>
           {topic ? `Step ${position} of ${total}` : "Step 1"}
         </p>
         {topic && (
@@ -180,7 +180,7 @@ export function GuidedContact() {
                 onClick={() => chooseTopic(t)}
                 className={`${CARD} border-ink/10 bg-white text-ink hover:border-ink/30`}
               >
-                <span className={`${LABEL} text-ink/65`}><BrandText text={t.hint} /></span>
+                <span className={`text-[14px] font-medium text-ink/70`}><BrandText text={t.hint} /></span>
                 <span className="mt-2 text-[clamp(18px,1.8vw,22px)] leading-snug">{t.title}</span>
               </button>
             ))}
@@ -198,7 +198,7 @@ export function GuidedContact() {
       {topic && question && (
         <fieldset key={question.id}>
           <legend className="contents">
-            <p className={`${LABEL} text-ink/65`}><BrandText text={topic.title} /></p>
+            <p className={`text-[14px] font-medium text-ink/70`}><BrandText text={topic.title} /></p>
             <h2 ref={headingRef} tabIndex={-1} className={`mt-3 text-ink outline-none ${H2}`}>
               {question.prompt}
             </h2>
@@ -246,7 +246,7 @@ export function GuidedContact() {
             void send();
           }}
         >
-          <p className={`${LABEL} text-ink/65`}><BrandText text={topic.title} /></p>
+          <p className={`text-[14px] font-medium text-ink/70`}><BrandText text={topic.title} /></p>
           <h2 ref={headingRef} tabIndex={-1} className={`mt-3 text-ink outline-none ${H2}`}>
             Where should we reply?
           </h2>
@@ -277,11 +277,13 @@ export function GuidedContact() {
               </button>
             ) : (
               <div>
-                <label htmlFor="contact-message" className={`${LABEL} text-ink/65`}>
+                <label htmlFor="contact-message" className={`text-[14px] font-medium text-ink/70`}>
                   Message (optional)
                 </label>
                 <textarea
                   id="contact-message"
+                  name="message"
+                  autoComplete="off"
                   autoFocus
                   rows={4}
                   maxLength={MAX_MESSAGE}
@@ -294,13 +296,15 @@ export function GuidedContact() {
           </div>
 
           <div className="mt-8">
-            <label htmlFor="contact-email" className={`${LABEL} text-ink/65`}>
+            <label htmlFor="contact-email" className={`text-[14px] font-medium text-ink/70`}>
               Work email
             </label>
             <div className="mt-2 flex flex-col gap-3 sm:flex-row">
               <input
                 id="contact-email"
+                name="email"
                 type="email"
+                spellCheck={false}
                 inputMode="email"
                 autoComplete="email"
                 required
@@ -318,7 +322,7 @@ export function GuidedContact() {
             </div>
             <p id="contact-email-help" className={`mt-3 text-[13px] ${emailTouched && !emailOk ? "text-red-700" : "text-ink/65"}`}>
               {emailTouched && !emailOk
-                ? "Please enter an email address like you@company.com."
+                ? "Enter an email address like you@company.com."
                 : (
                   <>
                     We use it only to reply. See the{" "}

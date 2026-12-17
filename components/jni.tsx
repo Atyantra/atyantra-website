@@ -11,7 +11,7 @@ import {
 } from "@/content/jni";
 import { BODY, H3, LABEL } from "@/lib/ui";
 
-const FLOW = `${LABEL}`;
+const FLOW = "text-[14px] font-medium";
 
 /** Old way vs jNI, ending at "cause and evidence" (never "action"). */
 export function FlowCompare() {
@@ -21,9 +21,9 @@ export function FlowCompare() {
   ];
   return (
     <Reveal delay={150}>
-      <div className="grid max-w-4xl gap-10 sm:grid-cols-2 sm:gap-8">
+      <div className="grid gap-4 sm:grid-cols-2">
         {cols.map((col) => (
-          <div key={col.key} className={col.legacy ? "rounded-2xl border border-ink/10 bg-white p-6" : "rounded-2xl bg-ink p-6 text-inkfg"}>
+          <div key={col.key} className={col.legacy ? "tile rounded-[20px] border border-ink/10 bg-white p-8" : "rounded-[20px] bg-[#111827] p-8 text-inkfg"}>
             <h3
               className={`${FLOW} border-b pb-3 ${
                 col.legacy ? "border-ink/30 text-ink/70" : "border-inkfg/30 text-inkfg"
@@ -96,7 +96,7 @@ export function LabelLegend() {
 /** A sample investigation report on a clearly fictional network. */
 export function SampleFinding() {
   return (
-    <Reveal delay={150} className="max-w-4xl">
+    <Reveal>
       <figure className="overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_8px_24px_rgb(0_0_0/0.06)]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 px-6 py-4">
           <p className={`${LABEL} text-ink/70`}>Example investigation</p>

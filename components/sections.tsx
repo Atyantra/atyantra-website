@@ -27,7 +27,7 @@ export type Tone = "ground" | "white" | "dark";
 
 const TONE: Record<Tone, string> = {
   ground: "bg-ground text-ink",
-  white: "bg-white text-ink",
+  white: "tone-white bg-white text-ink",
   dark: "bg-[#0b0e14] text-inkfg",
 };
 
@@ -91,7 +91,7 @@ export function PageHero({
             </p>
           </Reveal>
           <Reveal enter delay={50}>
-            <h1 className={`mt-5 max-w-[18ch] text-ink ${H1}`}>{title}</h1>
+            <h1 className={`mt-5 max-w-[18ch] text-ink ${H1} ${visual ? "lg:text-[clamp(42px,4.2vw,64px)]" : ""}`}>{title}</h1>
           </Reveal>
           {lede && (
             <Reveal enter delay={100} className="mt-6 max-w-[38rem]">

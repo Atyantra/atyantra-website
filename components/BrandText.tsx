@@ -10,7 +10,7 @@ export function BrandText({ text }: { text: string }) {
     <>
       {parts.map((p, i) =>
         p === "jNI" ? (
-          <span key={i} className="normal-case">
+          <span key={i} className="normal-case" translate="no">
             jNI
           </span>
         ) : (

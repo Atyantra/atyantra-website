@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/meta";
 import { Reveal } from "@/components/Reveal";
+import { NetworkDiagram } from "@/components/NetworkDiagram";
 import { Columns, CtaBand, NumberedList, PageHero, Section, StatusNote } from "@/components/sections";
-import { BODY, H3 } from "@/lib/ui";
+import { Check } from "lucide-react";
+import { H3, TILE } from "@/lib/ui";
 
 const description =
   "jNI for enterprise: root cause across multi-site networks, with evidence your engineers can check. Read-only, outbound-only, every step audited. Pilots planned for 2027.";
@@ -56,6 +58,11 @@ export default function EnterprisePage() {
         lede="For network operations and engineering teams. jNI collects read-only facts, runs the investigation and shows its working."
         primary={{ label: "Talk to us about a pilot", href: "/contact?topic=pilot" }}
         secondary={{ label: "How jNI works", href: "/jni/how-it-works" }}
+        visual={
+          <div className="lit flex aspect-[4/3] w-full items-center justify-center rounded-[20px] p-6 md:p-10">
+            <NetworkDiagram />
+          </div>
+        }
       >
         <Reveal enter delay={200} className="mt-10">
           <StatusNote>Design complete · Pilots planned for 2027</StatusNote>
@@ -63,7 +70,7 @@ export default function EnterprisePage() {
       </PageHero>
 
       <Section
-        id="problem"
+        id="problem" tone="white"
         label="The problem"
         title="More monitoring has not made the cause easier to find"
         lede="Large networks are well watched. Working out why something broke is still slow, manual work."
@@ -76,21 +83,19 @@ export default function EnterprisePage() {
       </Section>
 
       <Section
-        id="focus"
+        id="focus" tone="white"
         label="Focus and controls"
         title="Routing and BGP first, with controls your security team can sign off"
         lede="The enterprise path starts where multi-site incidents are hardest to trace. Wireless and access follow."
       >
-        <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
+        <ul className="grid gap-4 md:grid-cols-2">
           {controls.map((c) => (
-            <div key={c} className="border-t border-ink/15 pt-5">
+            <li key={c} className={`flex items-center gap-4 p-6 md:p-8 ${TILE}`}>
+              <Check size={18} strokeWidth={2} aria-hidden="true" className="shrink-0 text-accent" />
               <h3 className={`text-ink ${H3}`}>{c}</h3>
-            </div>
+            </li>
           ))}
-        </div>
-        <p className={`max-w-[60ch] text-ink/70 ${BODY}`}>
-          These controls are part of the design, not an add-on.
-        </p>
+        </ul>
       </Section>
 
       <CtaBand
