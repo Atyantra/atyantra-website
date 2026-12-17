@@ -18,26 +18,24 @@ export default function ServicesPage() {
     <>
       <PageHero
         label="Services"
-        title="Network consulting for commercial networks."
+        title="Network consulting for commercial networks"
         lede="Atyantra advises organisations on designing, running and fixing business networks."
         primary={{ label: "Talk to us", href: "/contact?topic=consulting" }}
       />
 
-      <Section id="areas" label="What we help with" title="Where we can help.">
+      <Section id="areas" label="What we help with" title="Where we can help">
         <Reveal delay={150}>
-          <ul className="flex max-w-4xl flex-wrap gap-3">
+          <ul className={`flex flex-wrap gap-x-8 gap-y-3 text-ink ${BODY}`}>
             {areas.map((a) => (
-              <li
-                key={a}
-                className={`rounded-full border border-ink/20 bg-white/55 px-4 py-2 text-ink backdrop-blur-md ${BODY}`}
-              >
+              <li key={a} className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-ink/60" />
                 {a}
               </li>
             ))}
           </ul>
         </Reveal>
         <Reveal delay={250} className="max-w-[62ch]">
-          <p className={`text-ink/75 ${BODY}`}>
+          <p className={`text-ink/70 ${BODY}`}>
             Every engagement starts with a conversation about your network and what you need. Tell
             us a little about it and we will reply.
           </p>
@@ -45,7 +43,7 @@ export default function ServicesPage() {
       </Section>
 
       <CtaBand
-        title="Tell us about your network."
+        title="Tell us about your network"
         primary={{ label: "Talk to us", href: "/contact?topic=consulting" }}
       />
     </>

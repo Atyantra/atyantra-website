@@ -11,7 +11,7 @@ import {
 } from "@/content/jni";
 import { BODY, H3, LABEL } from "@/lib/ui";
 
-const FLOW = `${LABEL} tracking-[0.15em]`;
+const FLOW = `${LABEL}`;
 
 /** Old way vs jNI, ending at "cause and evidence" (never "action"). */
 export function FlowCompare() {
@@ -23,7 +23,7 @@ export function FlowCompare() {
     <Reveal delay={150}>
       <div className="grid max-w-4xl gap-10 sm:grid-cols-2 sm:gap-8">
         {cols.map((col) => (
-          <div key={col.key} className={col.legacy ? "rounded-[28px] border border-ink/10 bg-white/75 p-6" : "rounded-[28px] bg-ink p-6 text-inkfg"}>
+          <div key={col.key} className={col.legacy ? "rounded-2xl border border-ink/10 bg-white p-6" : "rounded-2xl bg-ink p-6 text-inkfg"}>
             <h3
               className={`${FLOW} border-b pb-3 ${
                 col.legacy ? "border-ink/30 text-ink/70" : "border-inkfg/30 text-inkfg"
@@ -35,7 +35,7 @@ export function FlowCompare() {
               {col.steps.map((step, i) => (
                 <li key={step} className="flex flex-col items-center">
                   <span
-                    className={`w-full rounded-xl px-5 py-4 text-center text-[clamp(14px,1.2vw,16px)] ${
+                    className={`w-full rounded-lg px-5 py-4 text-center text-[clamp(14px,1.2vw,16px)] ${
                       col.legacy
                         ? "border border-ink/15 text-ink/70"
                         : "border border-inkfg/40 bg-inkfg/10 font-medium text-inkfg"
@@ -71,7 +71,7 @@ const LABEL_STYLE: Record<Label, string> = {
 export function FindingLabel({ label }: { label: Label }) {
   return (
     <span
-      className={`inline-block w-[104px] shrink-0 rounded border px-2 py-1 text-center font-mono text-[11px] font-medium tracking-[0.12em] ${LABEL_STYLE[label]}`}
+      className={`inline-block w-[96px] shrink-0 rounded-[3px] border px-2 py-1 text-center font-mono text-[11px] font-medium leading-4 tracking-[0.06em] ${LABEL_STYLE[label]}`}
     >
       {label}
     </span>
@@ -97,7 +97,7 @@ export function LabelLegend() {
 export function SampleFinding() {
   return (
     <Reveal delay={150} className="max-w-4xl">
-      <figure className="overflow-hidden rounded-[28px] border border-ink/10 bg-white shadow-[0_20px_60px_rgba(11,14,20,0.08)]">
+      <figure className="overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_8px_24px_rgb(0_0_0/0.06)]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 px-6 py-4">
           <p className={`${LABEL} text-ink/70`}>Example investigation</p>
           <p className={`${LABEL} text-ink/70`}>Fictional office network</p>
@@ -144,14 +144,14 @@ export function SampleFinding() {
 
 export function StatusList() {
   return (
-    <div className="grid gap-px overflow-hidden rounded-[28px] border border-ink/10 bg-ink/10 sm:grid-cols-2">
+    <div className="grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2">
       {status.map((s) => (
         <div key={s.state} className="bg-white/80 p-7">
           <h3 className={`text-ink ${H3}`}>{s.state}</h3>
           <ul className={`mt-3 space-y-2 text-ink/75 ${BODY}`}>
             {s.items.map((i) => (
               <li key={i} className="flex gap-2">
-                <span aria-hidden="true" className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-ink/60" />
+                <span aria-hidden="true" className="mt-[10px] h-1 w-1 shrink-0 bg-ink/60" />
                 {i}
               </li>
             ))}
@@ -163,28 +163,34 @@ export function StatusList() {
 }
 
 /**
- * Compact report card for bento tiles (Flighty-style product UI inside a
- * tile). Uses the same fictional network as SampleFinding and says so.
+ * The rich moment: a compact investigation report, set like a printout.
+ * Same fictional network as SampleFinding, and it says so.
  */
 export function MiniReport({ count = 3 }: { count?: number }) {
   const picks = [sampleFindings[1], sampleFindings[2], sampleFindings[4]].slice(0, count);
   return (
-    <figure className="rounded-[22px] border border-ink/10 bg-white p-5 text-ink shadow-[0_24px_60px_rgb(11_14_20/0.25)]">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-[15px] font-semibold">“The internet is down.”</p>
-        <span className="rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-medium text-accent">
-          Most likely cause
-        </span>
+    <figure className="overflow-hidden rounded-xl border border-ink/10 bg-white text-ink shadow-[0_8px_24px_rgb(0_0_0/0.08)]">
+      <div className="flex items-center justify-between gap-4 border-b border-dashed border-ink/20 px-5 py-3 font-mono text-[12px] leading-4 text-ink/60">
+        <span>Investigation 0142</span>
+        <span>Read-only · 6 checks</span>
       </div>
-      <ul className="mt-4 space-y-3 border-t border-ink/10 pt-4">
+      <div className="px-5 pt-4">
+        <p className="font-mono text-[12px] leading-4 text-ink/60">Symptom</p>
+        <p className="mt-1 text-[15px] font-medium">“The internet is down.”</p>
+        <p className="mt-4 font-mono text-[12px] leading-4 text-ink/60">Most likely cause</p>
+        <p className="mt-1 border-l-2 border-accent pl-3 text-[14px] leading-5 text-ink">
+          This laptop was given a DNS server that does not answer. The internet link is fine.
+        </p>
+      </div>
+      <ul className="mt-4 space-y-3 border-t border-ink/10 px-5 py-4">
         {picks.map((f) => (
           <li key={f.text} className="flex items-start gap-3">
             <FindingLabel label={f.label} />
-            <p className="text-[13.5px] leading-snug text-ink/80">{f.text}</p>
+            <p className="text-[13px] leading-5 text-ink/70">{f.text}</p>
           </li>
         ))}
       </ul>
-      <figcaption className="mt-4 border-t border-ink/10 pt-3 text-[12px] text-ink/65">
+      <figcaption className="border-t border-ink/10 px-5 py-3 font-mono text-[12px] leading-4 text-ink/60">
         Illustration · fictional network
       </figcaption>
     </figure>

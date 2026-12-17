@@ -27,30 +27,30 @@ export default function SecurityPage() {
     <>
       <PageHero
         label="Security and trust"
-        title="Read-only by default. Your data in your control."
+        title="Read-only by default. Your data in your control"
         lede="jNI is built to look, not touch. This page says what it does with your network and your data, in plain words."
       />
 
-      <Section id="rules" label="The rules" title="Five rules jNI works within.">
+      <Section id="rules" label="The rules" title="Five rules jNI works within">
         <NumberedList items={rules} />
       </Section>
 
       <Section
         id="data"
         label="Data"
-        title="What leaves a small-office laptop, and what does not."
+        title="What leaves a small-office laptop, and what does not"
       >
-        <Reveal delay={150} className="grid max-w-4xl gap-6 sm:grid-cols-2">
+        <Reveal className="grid gap-x-8 gap-y-12 md:grid-cols-2">
           {[
             { h: "Leaves the site", items: leaves },
             { h: "Stays on site", items: stays },
           ].map((col) => (
-            <div key={col.h} className="rounded-2xl border border-ink/15 bg-white/55 p-6 backdrop-blur-md">
+            <div key={col.h} className="border-t border-ink/15 pt-5">
               <h3 className={`text-ink ${H3}`}>{col.h}</h3>
-              <ul className={`mt-3 space-y-2 text-ink/75 ${BODY}`}>
+              <ul className={`mt-3 space-y-2 text-ink/70 ${BODY}`}>
                 {col.items.map((i) => (
                   <li key={i} className="flex gap-2">
-                    <span aria-hidden="true" className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-ink/60" />
+                    <span aria-hidden="true" className="mt-[10px] h-1 w-1 shrink-0 bg-ink/60" />
                     {i}
                   </li>
                 ))}
@@ -63,7 +63,7 @@ export default function SecurityPage() {
       <Section
         id="evidence"
         label="Evidence"
-        title="How findings are labelled."
+        title="How findings are labelled"
         lede="Every finding carries one of four labels, with its source and how old it is."
       >
         <LabelLegend />
@@ -81,7 +81,7 @@ export default function SecurityPage() {
           </a>
         </Reveal>
         <Reveal delay={250} className="max-w-[62ch]">
-          <p className={`text-ink/75 ${BODY}`}>
+          <p className={`text-ink/70 ${BODY}`}>
             jNI is pre-launch. We do not claim any certification or completed audit, and will only
             publish one when it exists.
           </p>

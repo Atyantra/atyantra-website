@@ -1,48 +1,27 @@
-"use client";
+import type { ElementType, ReactNode } from "react";
 
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
-
-/** Fades content up as it enters the viewport. Static under reduced motion. */
+/**
+ * Layout wrapper. Only the page's hero uses `enter`: one short fade-and-rise on
+ * load with a small stagger (unslop: at most one entrance per screen). Every
+ * other block renders still; nothing animates on scroll. Under reduced motion
+ * the entrance is a plain fade (app/globals.css).
+ */
 export function Reveal({
   as: Tag = "div",
   delay = 0,
+  enter = false,
   className = "",
   children,
 }: {
   as?: ElementType;
   delay?: number;
+  enter?: boolean;
   className?: string;
   children: ReactNode;
 }) {
-  const ref = useRef<HTMLElement | null>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-          }
-        }
-      },
-      { threshold: 0.15 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const state = visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0";
-
+  if (!enter) return <Tag className={className || undefined}>{children}</Tag>;
   return (
-    <Tag
-      ref={ref}
-      className={`transition-[opacity,transform] duration-[600ms] ease-[var(--ease-out)] motion-reduce:translate-y-0 motion-reduce:transition-[opacity] ${state} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
+    <Tag className={`enter ${className}`} style={{ animationDelay: `${delay}ms` }}>
       {children}
     </Tag>
   );

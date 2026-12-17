@@ -85,19 +85,15 @@ export function Nav() {
     closeTimer.current = window.setTimeout(() => { setSwitching(false); setOpenMenu(null); }, 120);
   };
 
-  const pill = scrolled || sheet;
+  const solid = scrolled || sheet;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 pt-3">
-      <nav
-        ref={navRef}
-        aria-label="Main"
-        className={`${WIDE} flex items-center justify-between rounded-full border py-2 pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-200 ease-[var(--ease-out)] sm:pl-6 ${
-          pill
-            ? "border-ink/10 bg-white/80 shadow-[0_8px_30px_rgb(11_14_20/0.08)] backdrop-blur-xl"
-            : "border-transparent bg-transparent"
-        }`}
-      >
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-200 ease-[var(--ease-out)] ${
+        solid ? "border-ink/10 bg-ground/90 backdrop-blur-md" : "border-transparent"
+      }`}
+    >
+      <nav ref={navRef} aria-label="Main" className={`${WIDE} flex h-16 items-center justify-between`}>
         <Link href="/" className={`text-ink ${FOCUS}`}>
           <Logo className="text-[15px] sm:text-base" />
           <span className="sr-only"> home</span>
@@ -106,7 +102,7 @@ export function Nav() {
         <ul className="hidden items-center gap-1 lg:flex">
           {nav.map((g) => {
             const active = groupActive(pathname, g);
-            const base = `flex items-center gap-1 rounded-full px-3.5 py-2 text-ink/80 transition-colors duration-150 hover:text-ink ${CTA_TEXT} ${FOCUS} ${
+            const base = `flex items-center gap-1 rounded-lg px-3 py-2 text-ink/70 transition-colors duration-150 hover:text-ink ${CTA_TEXT} ${FOCUS} ${
               active ? "text-ink" : ""
             }`;
             if (g.href) {
@@ -148,7 +144,7 @@ export function Nav() {
                     id={id}
                     data-open={open}
                     data-instant={switching}
-                    className={`menu-panel w-[340px] rounded-3xl border border-ink/10 bg-white p-2 shadow-[0_20px_50px_rgb(11_14_20/0.14)] ${
+                    className={`menu-panel w-[320px] rounded-xl border border-ink/10 bg-white p-1.5 shadow-[0_8px_24px_rgb(0_0_0/0.08)] ${
                       open ? "visible scale-100 opacity-100" : "invisible scale-[0.97] opacity-0"
                     }`}
                   >
@@ -158,13 +154,13 @@ export function Nav() {
                           <Link
                             href={i.href}
                             aria-current={pathname === i.href ? "page" : undefined}
-                            className={`block rounded-2xl px-4 py-3 transition-colors duration-150 hover:bg-ground ${FOCUS}`}
+                            className={`block rounded-lg px-3 py-2.5 transition-colors duration-150 hover:bg-ground ${FOCUS}`}
                           >
                             <span className="block text-[15px] font-medium text-ink">
                               <BrandText text={i.label} />
                             </span>
                             {i.note && (
-                              <span className="mt-0.5 block text-[13px] text-ink/65">
+                              <span className="mt-0.5 block text-[13px] text-ink/60">
                                 <BrandText text={i.note} />
                               </span>
                             )}
@@ -180,7 +176,7 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link href={earlyAccess.href} className={`${BTN_PRIMARY} !px-4 !py-2`}>
+          <Link href={earlyAccess.href} className={`${BTN_PRIMARY} !h-9 !px-4 !text-[14px]`}>
             {earlyAccess.label}
           </Link>
           <button
@@ -189,7 +185,7 @@ export function Nav() {
             aria-expanded={sheet}
             aria-controls="mobile-menu"
             onClick={() => setSheet((v) => !v)}
-            className={`rounded-full border border-ink/15 bg-white/70 p-2 text-ink transition-transform duration-150 active:scale-[0.97] lg:hidden ${FOCUS}`}
+            className={`rounded-[10px] border border-ink/15 bg-white p-2 text-ink transition-transform duration-150 active:scale-[0.98] lg:hidden ${FOCUS}`}
           >
             {sheet ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -199,7 +195,7 @@ export function Nav() {
       {sheet && (
         <div
           id="mobile-menu"
-          className="mx-auto mt-2 w-[90%] max-h-[calc(100svh-90px)] overflow-y-auto rounded-[28px] border border-ink/10 bg-white p-5 shadow-[0_20px_60px_rgb(11_14_20/0.18)] lg:hidden"
+          className="mx-auto mb-3 w-[90%] max-h-[calc(100svh-90px)] overflow-y-auto rounded-2xl border border-ink/10 bg-white p-4 shadow-[0_8px_24px_rgb(0_0_0/0.08)] lg:hidden"
         >
           {nav.map((g) => (
             <div key={g.label} className="border-b border-ink/10 py-3 last:border-0">
@@ -207,7 +203,7 @@ export function Nav() {
                 <Link
                   href={g.href}
                   aria-current={isActive(pathname, g.href) ? "page" : undefined}
-                  className={`block rounded-2xl px-3 py-2 text-[17px] font-medium text-ink ${FOCUS}`}
+                  className={`block rounded-lg px-3 py-2 text-[17px] font-medium text-ink ${FOCUS}`}
                 >
                   {g.label}
                 </Link>
@@ -220,7 +216,7 @@ export function Nav() {
                         <Link
                           href={i.href}
                           aria-current={pathname === i.href ? "page" : undefined}
-                          className={`block rounded-2xl px-3 py-2 text-[17px] font-medium text-ink active:bg-ground ${FOCUS}`}
+                          className={`block rounded-lg px-3 py-2 text-[17px] font-medium text-ink active:bg-ground ${FOCUS}`}
                         >
                           <BrandText text={i.label} />
                         </Link>

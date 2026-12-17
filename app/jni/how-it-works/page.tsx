@@ -18,20 +18,20 @@ export default function HowItWorksPage() {
     <>
       <PageHero
         label="jNI · How it works"
-        title="From symptom to root cause, with the working shown."
+        title="From symptom to root cause, with the working shown"
         lede="Four steps, five rules, and a label on every finding. This is how jNI gets from “the internet is down” to a cause you can check."
         primary={{ label: "Join early access", href: "/contact?topic=early-smb" }}
         secondary={{ label: "Security", href: "/security" }}
       />
 
-      <Section id="steps" label="Four steps" title="What happens when you ask.">
+      <Section id="steps" label="Four steps" title="What happens when you ask">
         <NumberedList items={howItWorks} />
       </Section>
 
       <Section
         id="compare"
         label="What changes"
-        title="Fewer steps between the symptom and the cause."
+        title="Fewer steps between the symptom and the cause"
         lede="jNI ends at the cause and the evidence. In version 1, the fix is a set of steps a person performs."
       >
         <FlowCompare />
@@ -40,19 +40,19 @@ export default function HowItWorksPage() {
       <Section
         id="evidence"
         label="What we mean by evidence"
-        title="Every finding carries a label."
+        title="Every finding carries a label"
         lede="Each finding says what kind of statement it is, where it came from and how old it is. When jNI cannot tell, it says so."
       >
         <LabelLegend />
         <SampleFinding />
       </Section>
 
-      <Section id="rules" label="Rules" title="Five rules jNI works within.">
+      <Section id="rules" label="Rules" title="Five rules jNI works within">
         <NumberedList items={rules} />
       </Section>
 
       <CtaBand
-        title="See it on your own network."
+        title="See it on your own network"
         lede="Join early access and we will write to you when the first version opens."
         primary={{ label: "Join early access", href: "/contact?topic=early-smb" }}
         secondary={{ label: "Talk to us about a pilot", href: "/contact?topic=pilot" }}

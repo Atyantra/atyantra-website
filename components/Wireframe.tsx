@@ -28,28 +28,26 @@ export function Wireframe({ className = "" }: { className?: string }) {
     <div aria-hidden="true" className={`pointer-events-none relative ${className}`}>
       {Comp && (
         <Comp
-          className="animate-[wire-in_900ms_cubic-bezier(0.23,1,0.32,1)_both]"
+          className="animate-[wire-in_480ms_cubic-bezier(0.22,1,0.36,1)_both]"
           // The component sets position: relative inline; override it to fill the box.
           style={{ position: "absolute", inset: 0 }}
           src="/models/switch.svg"
           lineColor="rgb(11 14 20)"
           lineWidth={1}
-          hiddenLines={0.18}
+          hiddenLines={0.14}
           topology={0.06}
           nodes
-          nodeSize={2}
+          nodeSize={1.75}
           nodeColor="#2f6bff"
-          glow={0.5}
-          scan={0.7}
-          scanSpeed={0.6}
+          glow={0.15}
+          scan={0}
           depth={0.42}
           scale={3.4}
-          floatIntensity={0.6}
-          rotationIntensity={0.8}
-          floatSpeed={1.2}
+          floatIntensity={0}
+          rotationIntensity={0}
           orbit={false}
           autoRotate
-          autoRotateSpeed={0.8}
+          autoRotateSpeed={0.4}
         />
       )}
     </div>

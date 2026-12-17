@@ -147,3 +147,22 @@ Re-run this list after any visual change before treating the page as still locke
 - Owner's supplied HTML (content + information design) and the video URLs used in `HeroVideo.tsx`.
 - motion.dev — Motion library API (if motion work resumes).
 - 21st.dev — component pattern gallery.
+
+## Unslop pass (2026-12-17, owner-directed)
+
+Run with the unslop skill by Damir Sokolovsky (@heydamir, github.com/heydamir/unslop, CC BY 4.0).
+Supersedes the bento/pill parts of Deviations 9–10 above.
+
+- **Direction.** Product: jNI tells the person responsible for a network why it broke, with each
+  piece of evidence labelled. Character: exact, candid, unhurried. World: the network cabinet and
+  the printed fault report. Moments: the evidence report (`MiniReport`, `SampleFinding`) and the
+  switch wireframe on /jni. Signature: label-tape tags (FACT, INFERENCE, UNKNOWN, CONFLICT) in
+  IBM Plex Mono.
+- **Chrome is quiet.** No pill eyebrows, no uppercase tracked labels (meta is Plex Mono, sentence
+  case), no glows or colour washes, no floating pill nav (plain bar, hairline on scroll).
+- **Accent** `--accent` appears only inside the moments (the cause line, the wireframe nodes).
+- **Layout.** Section heads: mono marker left, title right. Lists are hairline rows and columns
+  with mono indices, not icon cards. Headings carry no trailing full stop.
+- **Radius by size.** Controls 8–10, cards 12–16, panels 20. Buttons are 44px, radius 10.
+- **Motion.** One entrance per page (hero fade-and-rise, `.enter`), nothing on scroll, one curve
+  `cubic-bezier(0.22, 1, 0.36, 1)`. The wireframe turns slowly; no float, rock or scan.

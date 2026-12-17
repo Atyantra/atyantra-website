@@ -10,13 +10,13 @@ import { BODY, BTN_PRIMARY, BTN_SECONDARY, FOCUS, H2, LABEL } from "@/lib/ui";
 
 type Status = "idle" | "sending" | "done" | "fallback";
 
-const CARD = `group flex w-full flex-col items-start rounded-2xl border p-6 text-left transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 ${FOCUS}`;
-const CHOICE = `rounded-full border px-5 py-3 text-left transition-colors duration-200 ${BODY} ${FOCUS}`;
+const CARD = `group flex w-full flex-col items-start rounded-xl border p-6 text-left transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] active:scale-[0.99] ${FOCUS}`;
+const CHOICE = `rounded-[10px] border px-5 py-3 text-left transition-colors duration-200 ${BODY} ${FOCUS}`;
 
 function chipClass(selected: boolean) {
   return selected
     ? "border-ink bg-ink text-inkfg"
-    : "border-ink/20 bg-white/60 text-ink hover:border-ink/50 hover:bg-white/90";
+    : "border-ink/15 bg-white text-ink hover:border-ink/30";
 }
 
 export function GuidedContact() {
@@ -145,7 +145,7 @@ export function GuidedContact() {
           <button
             type="button"
             onClick={back}
-            className={`rounded-full border border-ink/20 bg-white/50 px-3 py-1.5 text-[13px] text-ink/80 hover:text-ink ${FOCUS}`}
+            className={`rounded-lg border border-ink/15 bg-white px-3 py-1.5 text-[13px] text-ink/80 hover:text-ink ${FOCUS}`}
           >
             ← Back
           </button>
@@ -158,7 +158,7 @@ export function GuidedContact() {
             {Array.from({ length: total }, (_, i) => (
               <span
                 key={i}
-                className={`h-[3px] flex-1 rounded-full ${i < position ? "bg-ink" : "bg-ink/15"}`}
+                className={`h-[3px] flex-1 rounded-[2px] ${i < position ? "bg-ink" : "bg-ink/15"}`}
               />
             ))}
           </div>
@@ -178,7 +178,7 @@ export function GuidedContact() {
                 key={t.id}
                 type="button"
                 onClick={() => chooseTopic(t)}
-                className={`${CARD} border-ink/15 bg-white/60 text-ink backdrop-blur-md hover:border-ink/40 hover:bg-white/90`}
+                className={`${CARD} border-ink/10 bg-white text-ink hover:border-ink/30`}
               >
                 <span className={`${LABEL} text-ink/65`}><BrandText text={t.hint} /></span>
                 <span className="mt-2 text-[clamp(18px,1.8vw,22px)] leading-snug">{t.title}</span>
@@ -257,7 +257,7 @@ export function GuidedContact() {
                 <button
                   type="button"
                   onClick={() => setStep(i)}
-                  className={`rounded-full border border-ink/15 bg-white/50 px-3 py-1.5 text-[13px] text-ink/80 hover:border-ink/40 ${FOCUS}`}
+                  className={`rounded-lg border border-ink/15 bg-white px-3 py-1.5 text-[13px] text-ink/80 hover:border-ink/30 ${FOCUS}`}
                   aria-label={`Change answer to: ${q.prompt}`}
                 >
                   {(answers[q.id] ?? []).join(", ")}
@@ -271,7 +271,7 @@ export function GuidedContact() {
               <button
                 type="button"
                 onClick={() => setShowMessage(true)}
-                className={`rounded-full border border-dashed border-ink/30 px-4 py-2 text-ink/80 hover:border-ink/60 hover:text-ink ${BODY} ${FOCUS}`}
+                className={`rounded-[10px] border border-dashed border-ink/30 px-4 py-2 text-ink/80 hover:border-ink/60 hover:text-ink ${BODY} ${FOCUS}`}
               >
                 + Add a message (optional)
               </button>
@@ -287,7 +287,7 @@ export function GuidedContact() {
                   maxLength={MAX_MESSAGE}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className={`mt-2 w-full rounded-2xl border border-ink/20 bg-white/70 px-4 py-3 text-ink ${BODY} ${FOCUS}`}
+                  className={`mt-2 w-full rounded-[10px] border border-ink/15 bg-white px-4 py-3 text-ink ${BODY} ${FOCUS}`}
                 />
               </div>
             )}
@@ -310,7 +310,7 @@ export function GuidedContact() {
                 aria-invalid={emailTouched && !emailOk}
                 aria-describedby="contact-email-help"
                 placeholder="you@company.com"
-                className={`min-w-0 flex-1 rounded-full border border-ink/20 bg-white/80 px-5 py-3 text-ink placeholder:text-ink/50 ${BODY} ${FOCUS}`}
+                className={`min-w-0 flex-1 rounded-[10px] border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink/50 ${BODY} ${FOCUS}`}
               />
               <button type="submit" disabled={status === "sending"} className={BTN_PRIMARY}>
                 {status === "sending" ? "Sending…" : "Send"}

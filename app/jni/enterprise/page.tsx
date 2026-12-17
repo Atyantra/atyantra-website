@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { BellRing, Layers, UserRound } from "lucide-react";
 import { pageMetadata } from "@/lib/meta";
 import { Reveal } from "@/components/Reveal";
-import { Cells, CtaBand, NumberedList, PageHero, Section, StatusNote, Tile } from "@/components/sections";
-import { BODY } from "@/lib/ui";
+import { Columns, CtaBand, NumberedList, PageHero, Section, StatusNote } from "@/components/sections";
+import { BODY, H3 } from "@/lib/ui";
 
 const description =
   "jNI for enterprise: root cause across multi-site networks, with evidence your engineers can check. Read-only, outbound-only, every step audited. Pilots planned for 2027.";
@@ -13,17 +12,14 @@ export const metadata: Metadata = pageMetadata({ title: "jNI for enterprise", de
 // The customer's problem, in their words. No numbers or outcome claims.
 const problems = [
   {
-    icon: BellRing,
     title: "Alerts, not answers",
     body: "Monitoring tells the team that something is wrong. It rarely says why. The root cause still has to be worked out by hand.",
   },
   {
-    icon: Layers,
     title: "Evidence is scattered",
     body: "The facts sit across devices, tools, sites and teams. Engineers log in to box after box and piece the story together.",
   },
   {
-    icon: UserRound,
     title: "It all lands on a few people",
     body: "The engineers who know the network best get pulled into every incident, and what they learn stays in their heads.",
   },
@@ -56,12 +52,12 @@ export default function EnterprisePage() {
     <>
       <PageHero
         label="jNI · Enterprise"
-        title="Root cause across multi-site networks, with evidence your engineers can check."
+        title="Root cause across multi-site networks, with evidence your engineers can check"
         lede="For network operations and engineering teams. jNI collects read-only facts, runs the investigation and shows its working."
         primary={{ label: "Talk to us about a pilot", href: "/contact?topic=pilot" }}
         secondary={{ label: "How jNI works", href: "/jni/how-it-works" }}
       >
-        <Reveal delay={240} className="mt-8">
+        <Reveal enter delay={200} className="mt-10">
           <StatusNote>Design complete · Pilots planned for 2027</StatusNote>
         </Reveal>
       </PageHero>
@@ -69,42 +65,36 @@ export default function EnterprisePage() {
       <Section
         id="problem"
         label="The problem"
-        title="More monitoring has not made the cause easier to find."
+        title="More monitoring has not made the cause easier to find"
         lede="Large networks are well watched. Working out why something broke is still slow, manual work."
       >
-        <Cells items={problems} />
+        <Columns items={problems} />
       </Section>
 
-      <Section id="how" label="How it works" title="Collector, platform, portal.">
-        <NumberedList items={how} cols={1} />
+      <Section id="how" label="How it works" title="Collector, platform, portal">
+        <NumberedList items={how} />
       </Section>
 
-      <Section id="focus" label="Focus and controls" title="Where jNI starts, and the controls around it.">
-        <div className="grid gap-4 md:grid-cols-2">
-          <Reveal>
-            <Tile
-              dark
-              lead="Routing and BGP first."
-              body="The enterprise path starts where multi-site incidents are hardest to trace. Wireless and access follow."
-            />
-          </Reveal>
-          <Reveal delay={60}>
-            <Tile lead="Built for teams that have to sign off." body="The controls below are part of the design, not an add-on.">
-              <ul className="grid gap-2">
-                {controls.map((c) => (
-                  <li key={c} className={`flex items-center gap-3 rounded-2xl bg-ground/70 px-4 py-3 text-ink ${BODY}`}>
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </Tile>
-          </Reveal>
+      <Section
+        id="focus"
+        label="Focus and controls"
+        title="Routing and BGP first, with controls your security team can sign off"
+        lede="The enterprise path starts where multi-site incidents are hardest to trace. Wireless and access follow."
+      >
+        <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
+          {controls.map((c) => (
+            <div key={c} className="border-t border-ink/15 pt-5">
+              <h3 className={`text-ink ${H3}`}>{c}</h3>
+            </div>
+          ))}
         </div>
+        <p className={`max-w-[60ch] text-ink/70 ${BODY}`}>
+          These controls are part of the design, not an add-on.
+        </p>
       </Section>
 
       <CtaBand
-        title="Run a pilot with us."
+        title="Run a pilot with us"
         lede="A pilot is a short trial of jNI on your network, run with your network team, with success criteria agreed in writing first."
         primary={{ label: "Talk to us about a pilot", href: "/contact?topic=pilot" }}
       />
