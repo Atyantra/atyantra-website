@@ -313,7 +313,7 @@ export function CtaBand({
 }) {
   return (
     <section className="rule py-10 md:py-14">
-      <Reveal className="relative mx-auto w-[90vw] overflow-hidden rounded-[28px] bg-ink px-6 py-20 text-center md:py-28">
+      <Reveal className="relative mx-auto w-[90%] overflow-hidden rounded-[28px] bg-ink px-6 py-20 text-center md:py-28">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 -bottom-40 mx-auto h-80 w-[70%] rounded-full bg-accent/35 blur-[90px]"

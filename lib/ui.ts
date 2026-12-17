@@ -8,7 +8,7 @@
 export const FRAME = "w-full bg-ground";
 
 /** Owner: content spans 90% of the screen width, centred (2026-12-17). */
-export const WIDE = "mx-auto w-[90vw]";
+export const WIDE = "mx-auto w-[90%]";
 export const CONTAINER = WIDE;
 
 export const FOCUS =

@@ -199,7 +199,7 @@ export function Nav() {
       {sheet && (
         <div
           id="mobile-menu"
-          className="mx-auto mt-2 w-[90vw] max-h-[calc(100svh-90px)] overflow-y-auto rounded-[28px] border border-ink/10 bg-white p-5 shadow-[0_20px_60px_rgb(11_14_20/0.18)] lg:hidden"
+          className="mx-auto mt-2 w-[90%] max-h-[calc(100svh-90px)] overflow-y-auto rounded-[28px] border border-ink/10 bg-white p-5 shadow-[0_20px_60px_rgb(11_14_20/0.18)] lg:hidden"
         >
           {nav.map((g) => (
             <div key={g.label} className="border-b border-ink/10 py-3 last:border-0">
