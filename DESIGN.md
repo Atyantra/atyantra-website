@@ -112,6 +112,23 @@ External: Google Fonts (Inter), one CloudFront MP4 (hero video). Icons: `lucide-
 6. **Content** — TruVigil copy, `@atyantra.tech` emails and the WV / Bengaluru addresses come from the
    owner's HTML and are used as written. No stats row, trust pill or avatars.
 
+### Refresh of 2026-12-17 (owner-directed; references cloudflare.com and flighty.com)
+
+7. **Full width** — owner asked for the whole page width (2026-12-17): no framed column or dot-grid
+   margin. Nav, hero panel, content and CTA panel all span 90% of the page width (not vw, which counts the scrollbar), centred (`WIDE` in lib/ui.ts);
+   sections are split by hairline rules (`.rule`).
+8. **Hero panel** — the home hero is a rounded dark panel holding the city video (no longer a fixed
+   full-screen layer, no white-nav-over-video state). Inner pages use a plain hero; `/jni` adds a
+   rotating wireframe of a network switch (Canvas UI WireframeObject, `components/Wireframe.tsx`,
+   source `public/models/switch.svg`). This is a device, not a network graph.
+9. **Bento tiles and cells** — rounded-28px tiles with a bold lead sentence running into quieter
+   text (Flighty), and hairline-divided icon cells (Cloudflare). Headings are Inter 500 at -0.035em
+   to -0.04em. One accent colour, blue `--accent`, for nodes, numerals and status dots only.
+10. **Navigation** — grouped dropdowns (Products, Solutions, Services, Company) with an Early access
+    button; becomes a floating pill once the page scrolls.
+11. **Motion** — emil-design-eng rules: ease-out curve `--ease-out`, exact transition properties,
+    press scale 0.97, hover effects only on hover-capable pointers, menus 140–180ms from the trigger.
+
 ## Verification (2026-09-19)
 
 Checked in a browser at 1440, 768 and 390px, plus `prefers-reduced-motion`:
@@ -130,3 +147,40 @@ Re-run this list after any visual change before treating the page as still locke
 - Owner's supplied HTML (content + information design) and the video URLs used in `HeroVideo.tsx`.
 - motion.dev — Motion library API (if motion work resumes).
 - 21st.dev — component pattern gallery.
+
+## Unslop pass (2026-12-17, owner-directed)
+
+Run with the unslop skill by Damir Sokolovsky (@heydamir, github.com/heydamir/unslop, CC BY 4.0).
+Supersedes the bento/pill parts of Deviations 9–10 above.
+
+- **Direction.** Product: jNI tells the person responsible for a network why it broke, with each
+  piece of evidence labelled. Character: exact, candid, unhurried. World: the network cabinet and
+  the printed fault report. Moments: the evidence report (`MiniReport`, `SampleFinding`) and the
+  switch wireframe on /jni. Signature: label-tape tags (FACT, INFERENCE, UNKNOWN, CONFLICT) in
+  IBM Plex Mono.
+- **Chrome is quiet.** No pill eyebrows, no uppercase tracked labels (meta is Plex Mono, sentence
+  case), no glows or colour washes, no floating pill nav (plain bar, hairline on scroll).
+- **Accent** `--accent` appears only inside the moments (the cause line, the wireframe nodes).
+- **Layout.** Section heads: mono marker left, title right. Lists are hairline rows and columns
+  with mono indices, not icon cards. Headings carry no trailing full stop.
+- **Radius by size.** Controls 8–10, cards 12–16, panels 20. Buttons are 44px, radius 10.
+- **Motion.** One entrance per page (hero fade-and-rise, `.enter`), nothing on scroll, one curve
+  `cubic-bezier(0.22, 1, 0.36, 1)`. The wireframe turns slowly; no float, rock or scan.
+
+## Corporate pass (2026-12-17, owner-directed)
+
+Owner found the unslop pass sparse and unprofessional (hero report card, "What we do" rows).
+Rebuilt with `design-taste-frontend` (tasteskill) and `frontend-design`; supersedes the unslop
+section above where they differ.
+
+- **Hero:** full first screen, city video, company claim on the calm left, three company values
+  along the bottom edge. No product card in the hero.
+- **Sections** are told apart by ground (ground / white / dark), never by hairline rules. Heading
+  left, lede and actions right on desktop. No label above headings.
+- **One card system:** white cards, radius 20, 1px ink/10 border, padding 32; a linked card lifts
+  2px and its call-to-action underline draws on hover (`.card-link`, `.draw-line`).
+- **Lit panels** (`.lit`, `.lit-dark`) inside cards hold the real product UI (`JniWindow`, the jNI
+  app on a demo network) or a diagram (`NetworkDiagram`, pulses along the links). No captions under
+  visuals.
+- Numbers only on real sequences (`NumberedList`); other points are `Columns`. Mono only inside the
+  product UI (the evidence tags).

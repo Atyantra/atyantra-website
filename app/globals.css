@@ -1,33 +1,62 @@
 @import "tailwindcss";
 
+/*
+ * Colour tokens are RGB triplets so components can use them with alpha
+ * (rgb(var(--ink) / 0.5)). Text opacity floor: body text never goes below
+ * ink/70 (contrast >= 4.5:1 on the ground colour). DESIGN.md -> Colour.
+ */
 :root {
-  --ground: #FBFBFA;
-  --ink: #191919;
-  --ink-muted: rgb(25 25 25 / 0.60);
-  --ink-faint: rgb(25 25 25 / 0.40);
-  --hairline: rgb(25 25 25 / 0.12);
-  --accent: #1F4B3F;
-  --panel: rgb(255 255 255 / 0.90);
+  --ink: 11 14 20;
+  --ink-fg: 232 237 243;
+  --panel: 255 255 255;
+  --ground: #e8edf3;
+  --accent: 47 107 255;
+  /* Motion curves (emil-design-eng): strong ease-out for entering UI,
+     ease-in-out for things moving on screen. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme inline {
+  --color-ink: rgb(var(--ink));
+  --color-inkfg: rgb(var(--ink-fg));
+  --color-panel: rgb(var(--panel));
   --color-ground: var(--ground);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-faint: var(--ink-faint);
-  --color-hairline: var(--hairline);
-  --color-accent: var(--accent);
-  --color-panel: var(--panel);
+  --color-accent: rgb(var(--accent));
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html { scroll-behavior: smooth; }
+* {
+  box-sizing: border-box;
+}
 
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-  border-radius: 2px;
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  color: rgb(var(--ink));
+}
+
+body {
+  background-color: var(--ground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgb(11 14 20 / 0.15);
 }
 
 .skip-link {
@@ -36,27 +65,152 @@ html { scroll-behavior: smooth; }
   top: 0.75rem;
   z-index: 100;
   padding: 0.5rem 0.875rem;
-  background: var(--ink);
+  background: rgb(11 14 20);
   color: #fff;
   font-size: 0.8125rem;
   border-radius: 6px;
-  transform: translateY(-150%);
+  transform: translateY(-200%);
   transition: transform 0.15s ease;
 }
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus {
+  transform: translateY(0);
+}
 
-body {
-  background: var(--ground);
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Hairline rule between sections. */
+.rule {
+  border-top: 1px solid rgb(11 14 20 / 0.1);
+}
+
+/* Dropdown panels: scale from the trigger, fast ease-out, exit faster. */
+.menu-panel {
+  transform-origin: top center;
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 140ms var(--ease-out),
+    visibility 0s linear 140ms;
+}
+.menu-panel[data-open="true"] {
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    visibility 0s;
+}
+
+.menu-panel[data-instant="true"] {
+  transition: none;
+}
+
+/* The one entrance on a page: hero content fades and rises 8px. */
+.enter {
+  animation: rise 480ms var(--ease-out) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes wire-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+  html {
+    scroll-behavior: auto;
+  }
+  .menu-panel,
+  .menu-panel[data-open="true"] {
+    transform: none !important;
+  }
+  .enter {
+    animation-name: fade;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Darkens the home hero video: heavier on the left, where the text sits,
+   and along the bottom, where the values row sits. */
+.hero-shade {
+  background:
+    linear-gradient(90deg, rgb(11 14 20 / 0.78) 0%, rgb(11 14 20 / 0.45) 55%, rgb(11 14 20 / 0.2) 100%),
+    linear-gradient(0deg, rgb(11 14 20 / 0.7) 0%, rgb(11 14 20 / 0) 45%);
+}
+
+/* A lit panel inside a card: a soft daylight field, not a flat gradient.
+   The UI or diagram sits on it like a picture. */
+.lit {
+  background:
+    radial-gradient(70% 90% at 15% 10%, #ffffff 0%, rgb(255 255 255 / 0) 60%),
+    radial-gradient(80% 80% at 90% 20%, #c9d9f7 0%, rgb(201 217 247 / 0) 65%),
+    radial-gradient(90% 90% at 60% 110%, #9fbaf0 0%, rgb(159 186 240 / 0) 60%),
+    #e3ebf8;
+}
+.lit-dark {
+  background:
+    radial-gradient(70% 90% at 15% 0%, #2a3c63 0%, rgb(42 60 99 / 0) 60%),
+    radial-gradient(80% 80% at 95% 100%, #1d4bb8 0%, rgb(29 75 184 / 0) 60%),
+    #111827;
+}
+
+/* Cards on a white section take a faint tint so they still read as cards. */
+.tone-white .tile {
+  background-color: #f5f7fa;
+}
+
+/* Linked cards lift 2px and gain a soft shadow, only on a real pointer. */
+.card-link {
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+}
+@media (hover: hover) {
+  .card-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgb(11 14 20 / 0.08);
+  }
+  .card-link:hover .draw-line {
+    background-size: 100% 1px;
+  }
+  .card-link:hover .nudge {
+    transform: translateX(3px);
+  }
+}
+.draw-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 240ms var(--ease-out);
+}
+.nudge {
+  transition: transform 200ms var(--ease-out);
+}
+
+/* Pulses running along the network diagram lines. */
+.pulse-line {
+  stroke-dasharray: 6 160;
+  animation: pulse-run 3.2s linear infinite;
+}
+@keyframes pulse-run {
+  from {
+    stroke-dashoffset: 166;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-line {
+    animation: none;
+    opacity: 0;
+  }
+  .card-link {
+    transition: none;
   }
 }

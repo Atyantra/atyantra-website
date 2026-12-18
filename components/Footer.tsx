@@ -1,35 +1,53 @@
-import Link from 'next/link'
-import { site } from '@/content/site'
-import { MetaLabel } from './MetaLabel'
+import Link from "next/link";
+import { Logo } from "./Logo";
+import { company, footerGroups } from "@/content/site";
+import { CONTAINER, FOCUS, FRAME } from "@/lib/ui";
 
 export function Footer() {
+  const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-hairline px-6 py-16 sm:px-10 md:px-14">
-      <div className="grid gap-10 md:grid-cols-[1fr_auto]">
-        <div>
-          <MetaLabel>{site.legalName}</MetaLabel>
-          <p className="mt-3 max-w-xs text-sm text-ink-muted">{site.address}</p>
-          <a
-            href={`mailto:${site.email}`}
-            className="mt-2 inline-block text-sm text-ink transition-colors duration-200 hover:text-accent"
-          >
-            {site.email}
-          </a>
-        </div>
-        <ul className="flex gap-6 md:flex-col md:gap-2">
-          {site.socials.map((s) => (
-            <li key={s.label}>
-              <Link
-                href={s.href}
-                className="text-sm text-ink-muted transition-colors duration-200 hover:text-ink"
+    <footer className={`${FRAME} rule pt-16 pb-8`}>
+      <div className={CONTAINER}>
+        <div className="grid gap-12 md:grid-cols-[1.4fr_2fr]">
+          <div>
+            <Logo className="text-lg text-ink" />
+            <p className="mt-4 max-w-[34ch] text-sm leading-relaxed text-ink/70">
+              Technology products for the people who keep networks running.
+            </p>
+            <p className="mt-4 text-sm text-ink/70">{company.locations}</p>
+            <p className="mt-1 text-sm text-ink/70">
+              <a
+                href={`mailto:${company.email.sales}`}
+                className={`underline-offset-4 hover:text-ink hover:underline ${FOCUS}`}
               >
-                {s.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+                {company.email.sales}
+              </a>
+            </p>
+          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+            {footerGroups.map((g) => (
+              <div key={g.label}>
+                <p className="text-[13px] font-medium text-ink/60">{g.label}</p>
+                <ul className="mt-4 space-y-3">
+                  {g.items.map((l) => (
+                    <li key={l.href}>
+                      <Link
+                        href={l.href}
+                        className={`text-sm text-ink/75 transition-colors duration-150 hover:text-ink ${FOCUS}`}
+                      >
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+        <p className="mt-14 border-t border-ink/10 pt-6 text-xs tracking-wide text-ink/65">
+          © {year} {company.legalName}. All rights reserved.
+        </p>
       </div>
-      <p className="mt-12 text-xs text-ink-faint">{site.copyright}</p>
     </footer>
-  )
+  );
 }

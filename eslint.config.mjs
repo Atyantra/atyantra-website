@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Old Vite landing app, being retired; it has its own toolchain.
+    "landing/**",
+    "brand/**",
   ]),
 ]);
 
